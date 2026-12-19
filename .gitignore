@@ -21,3 +21,5 @@ traces/
 # secrets
 .env
 *.key
+eval/
+*.gif
