@@ -1,0 +1,20 @@
+[project]
+name = "agent-guidance"
+version = "0.0.1"
+description = "Agent as Guidance: training-free correction of interaction motion diffusion"
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent_guidance"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

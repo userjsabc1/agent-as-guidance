@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# large / licensed assets never go in git
+data/
+checkpoints/
+body_models/
+third_party/*/
+outputs/
+traces/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# secrets
+.env
+*.key
