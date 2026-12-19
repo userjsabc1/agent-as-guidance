@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_05_t3",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "18",
+    "53",
+    "32"
+  ],
+  "review": "笛子刚移动的25–54帧间隙下降到约14–17cm，可用右肩肘沿表面靠近；后续55帧起远离，并保留原动作。",
+  "preview_review": "受编辑区均距19.23→14.00cm，预览中前伸手臂仍微屈。"
+}

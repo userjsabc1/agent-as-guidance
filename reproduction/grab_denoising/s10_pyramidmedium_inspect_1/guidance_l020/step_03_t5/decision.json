@@ -1,0 +1,23 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_03_t5",
+  "decision": "gaze",
+  "action": "gaze",
+  "frames_inclusive_1based": [
+    33,
+    109
+  ],
+  "side": null,
+  "reason": "At the closest inspection frames (46\u201385) the head stays roughly 57\u201373 degrees away from the pyramid. Bring the head toward the object through the close pass.",
+  "edits": [
+    "Frame-local target direction from the head to the transformed solid centroid, limited geodesic head reorientation with temporal smoothing."
+  ],
+  "rot_limit_deg": 25.0,
+  "median_head_direction_error_deg_before_after": [
+    72.25,
+    49.69
+  ],
+  "median_finger_base_surface_gap_cm_before_after": null,
+  "reloaded_candidate": true
+}

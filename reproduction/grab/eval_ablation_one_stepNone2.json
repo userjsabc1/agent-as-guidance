@@ -1,0 +1,33 @@
+{
+    "1_ours_0": {
+        "fid": 0.6603154310042518,
+        "our_fid": 0.1602417523238593,
+        "diversity_gen": 0.7161310315132141,
+        "diversity_gt": 0.6538697481155396,
+        "our_diversity_gen": 1.0141093730926514,
+        "our_diversity_gt": 1.0090460777282715,
+        "mean_ave": 0.1426106095314026,
+        "rec_accuracy": 0.32456140350877194,
+        "rec_accuracy_gt": 0.41228070175438597,
+        "our_rec_accuracy_gt": {
+            "rec_acc_top_1": 74.5614013671875,
+            "rec_acc_top_3": 85.08771514892578,
+            "rec_acc_top_5": 91.22807312011719
+        },
+        "our_rec_accuracy_gen": {
+            "rec_acc_top_1": 60.52631378173828,
+            "rec_acc_top_3": 74.5614013671875,
+            "rec_acc_top_5": 82.45613861083984
+        },
+        "multimodality": 0.22200080752372742,
+        "dist_gen": {
+            "mean_penetration_dist": -0.007045077655147478,
+            "mean_float_dist": 0.00190213440955427,
+            "std_penetration_dist": 0.002730627430025385,
+            "std_float_dist": 0.004014754853982242,
+            "penetration_frame_ratio": 0.6961988304093567,
+            "float_frame_ratio": 0.021637426900584796
+        },
+        "DEBUG": false
+    }
+}

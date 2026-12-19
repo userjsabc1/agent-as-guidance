@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_08_t0",
+  "action": "ik",
+  "parameters": [
+    "left",
+    "48",
+    "91",
+    "25"
+  ],
+  "review": "右手25–44帧已接近笛面，55–84帧物体随左前臂前伸，右手落后约1m，左手仍离笛15–28cm。编辑换手后左肩肘，使伸出的手跟随笛子，并在物体返回桌面前释放。",
+  "preview_review": "受影响帧最近手指距笛均值22.87→10.91cm，伸手画面中笛子与左掌明显靠近，仍有间隔。"
+}

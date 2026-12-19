@@ -1,0 +1,153 @@
+{
+  "steps": [
+    {
+      "step": "step_01_t7",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_01_t7",
+        "action": "smooth",
+        "parameters": [
+          "15",
+          "114",
+          "16,17,18,19,20,21",
+          "12"
+        ],
+        "review": "\u5e2715\u2013114\u53cc\u624b\u4e0e\u7b1b\u5b50\u7684\u8ddd\u79bb\u9891\u7e41\u8fbe\u5230\u51e0\u5341\u5398\u7c73\uff0c\u56fa\u5b9a\u7684\u7269\u4f53\u8f68\u8ff9\u6682\u4e0d\u8db3\u4ee5\u5224\u65ad\u4ea4\u63a5\u624b\u3002\u53cc\u81c2\u59ff\u6001\u5728\u79bb\u6563\u5e27\u95f4\u7a81\u53d8\uff0c\u5148\u5728SO(3)\u4e0a\u524a\u51cf\u53cc\u80a9\u3001\u8098\u3001\u8155\u7684\u9ad8\u9891\u8f6c\u52a8\uff0c\u4fdd\u7559\u4f38\u624b\u81ea\u7531\u5ea6\u3002",
+        "preview_review": "\u56de\u8bfb\u548c\u5019\u9009\u6e32\u67d3\u901a\u8fc7\uff1b\u4ecd\u6709\u660e\u663e\u624b\u7269\u5206\u79bb\uff0c\u53cc\u81c2\u7684\u5927\u81f4\u524d\u4f38\u65b9\u5411\u4fdd\u7559\u3002"
+      },
+      "max_candidate_deg": 12.0
+    },
+    {
+      "step": "step_02_t6",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_02_t6",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "21",
+          "53",
+          "20"
+        ],
+        "review": "\u5e2725\u201354\u7b1b\u5b50\u5f00\u59cb\u79bb\u5f00\u684c\u9762\uff0c\u53f3\u624b\u6bd4\u5de6\u624b\u8fd1\u4f46\u4ecd\u670926\u201332cm\u95f4\u9694\u3002\u901a\u8fc7\u80a9\u8098\u534f\u540c\u5411\u7b1b\u8868\u9762\u9760\u62e2\uff0c\u5e2753\u524d\u5e73\u6ed1\u9000\u51fa\u3002",
+        "preview_review": "\u6539\u52a8\u5e27\u6700\u8fd1\u624b\u6307\u5173\u8282\u5230\u7f51\u683c\u5e73\u5747\u8ddd\u79bb28.25\u219220.43cm\uff0c\u53f3\u8098\u4fdd\u6301\u5f2f\u66f2\uff0c\u6539\u5584\u90e8\u5206\u95f4\u9694\u3002"
+      },
+      "max_candidate_deg": 20.0
+    },
+    {
+      "step": "step_03_t5",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_03_t5",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "19",
+          "54",
+          "27"
+        ],
+        "review": "\u5e2725\u201354\u7684\u53f3\u624b\u95f4\u9699\u4ecd\u4e3a22\u201327cm\uff1b\u6269\u5927\u4f38\u624b\u51c6\u5907\u533a\u95f4\u548c\u80a9\u8098\u89d2\u5ea6\uff0c\u4fdd\u7559\u540e\u7eed\u7269\u4f53\u8fdc\u79bb\u65f6\u7684\u81ea\u7136\u677e\u5f00\u3002",
+        "preview_review": "\u53d7\u5f71\u54cd\u5e27\u6700\u8fd1\u624b\u6307\u8ddd\u79bb26.93\u219219.69cm\u3002\u6e32\u67d3\u4e2d\u53f3\u524d\u81c2\u66f4\u9760\u8fd1\u684c\u9762\uff0c\u672a\u53cd\u5411\u626d\u8f6c\u3002"
+      },
+      "max_candidate_deg": 27.0
+    },
+    {
+      "step": "step_04_t4",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_04_t4",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "16",
+          "55",
+          "29"
+        ],
+        "review": "\u53d6\u7269\u524d\u53f3\u624b\u5728\u5e2715\u201324\u5df2\u670932.7cm\u95f4\u9699\uff0c\u7b1b\u5b50\u5728\u5176\u540e\u5f00\u59cb\u79fb\u52a8\u3002\u4ece\u6761\u4ef6\u524d\u7f00\u7ed3\u675f\u540e\u9010\u6b65\u5e26\u52a8\u80a9\u8098\u63d0\u524d\u63a5\u8fd1\uff0c\u6cbf\u7b1b\u8868\u9762\u8fde\u7eed\u66f4\u65b0\u76ee\u6807\u3002",
+        "preview_review": "\u7269\u4f53\u81f3\u6700\u8fd1\u6307\u5173\u8282\u5747\u8ddd26.63\u219219.83cm\uff0c\u56fe\u4e2d\u624b\u9760\u8fd1\u684c\u8fb9\uff0c\u80a9\u90e8\u5f62\u6001\u53ef\u63a5\u53d7\u3002"
+      },
+      "max_candidate_deg": 29.0
+    },
+    {
+      "step": "step_05_t3",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_05_t3",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "18",
+          "53",
+          "32"
+        ],
+        "review": "\u7b1b\u5b50\u521a\u79fb\u52a8\u768425\u201354\u5e27\u95f4\u9699\u4e0b\u964d\u5230\u7ea614\u201317cm\uff0c\u53ef\u7528\u53f3\u80a9\u8098\u6cbf\u8868\u9762\u9760\u8fd1\uff1b\u540e\u7eed55\u5e27\u8d77\u8fdc\u79bb\uff0c\u5e76\u4fdd\u7559\u539f\u52a8\u4f5c\u3002",
+        "preview_review": "\u53d7\u7f16\u8f91\u533a\u5747\u8ddd19.23\u219214.00cm\uff0c\u9884\u89c8\u4e2d\u524d\u4f38\u624b\u81c2\u4ecd\u5fae\u5c48\u3002"
+      },
+      "max_candidate_deg": 26.9219
+    },
+    {
+      "step": "step_06_t2",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_06_t2",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "21",
+          "53",
+          "22"
+        ],
+        "review": "\u5e2725\u201354\u4f38\u624b\u540e\u4ecd\u67099\u201312cm\u7684\u6307\u5173\u8282\u95f4\u9694\u3002\u96c6\u4e2d\u5230\u79fb\u52a8\u5f00\u59cb\u540e\u7684\u6301\u7269\u533a\uff0c\u4f7f\u7528\u8f83\u5c0f\u7684\u80a9\u8098\u53d8\u5316\u8ddf\u968f\u7b1b\u9762\u3002",
+        "preview_review": "\u53d7\u5f71\u54cd\u5e27\u5747\u8ddd13.22\u21929.99cm\uff0c\u8fd1\u684c\u65f6\u624b\u8155\u671d\u5411\u5ef6\u7eed\u524d\u540e\u59ff\u52bf\u3002"
+      },
+      "max_candidate_deg": 20.3699
+    },
+    {
+      "step": "step_07_t1",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_07_t1",
+        "action": "ik",
+        "parameters": [
+          "right",
+          "22",
+          "52",
+          "14"
+        ],
+        "review": "\u4f38\u624b\u7a97\u53e3\u53f3\u624b\u8ddd\u7b1b7cm\u5de6\u53f3\uff0c\u6536\u7a84\u523022\u201352\u5e27\uff0c\u8fdb\u4e00\u6b65\u6821\u6b63\u624b\u638c\u4f4d\u7f6e\uff0c\u907f\u514d\u572855\u5e27\u540e\u7684\u5206\u79bb\u65f6\u6bb5\u7ee7\u7eed\u7275\u5f15\u3002",
+        "preview_review": "\u53d7\u7f16\u8f91\u5e27\u5747\u8ddd8.33\u21926.14cm\uff0c\u624b\u81c2\u524d\u4f38\u659c\u5411\u684c\u9762\u3002"
+      },
+      "max_candidate_deg": 14.0
+    },
+    {
+      "step": "step_08_t0",
+      "decision": {
+        "dataset": "GRAB",
+        "text": "The person is passing a flute.",
+        "step": "step_08_t0",
+        "action": "ik",
+        "parameters": [
+          "left",
+          "48",
+          "91",
+          "25"
+        ],
+        "review": "\u53f3\u624b25\u201344\u5e27\u5df2\u63a5\u8fd1\u7b1b\u9762\uff0c55\u201384\u5e27\u7269\u4f53\u968f\u5de6\u524d\u81c2\u524d\u4f38\uff0c\u53f3\u624b\u843d\u540e\u7ea61m\uff0c\u5de6\u624b\u4ecd\u79bb\u7b1b15\u201328cm\u3002\u7f16\u8f91\u6362\u624b\u540e\u5de6\u80a9\u8098\uff0c\u4f7f\u4f38\u51fa\u7684\u624b\u8ddf\u968f\u7b1b\u5b50\uff0c\u5e76\u5728\u7269\u4f53\u8fd4\u56de\u684c\u9762\u524d\u91ca\u653e\u3002",
+        "preview_review": "\u53d7\u5f71\u54cd\u5e27\u6700\u8fd1\u624b\u6307\u8ddd\u7b1b\u5747\u503c22.87\u219210.91cm\uff0c\u4f38\u624b\u753b\u9762\u4e2d\u7b1b\u5b50\u4e0e\u5de6\u638c\u660e\u663e\u9760\u8fd1\uff0c\u4ecd\u6709\u95f4\u9694\u3002"
+      },
+      "max_candidate_deg": 25.0
+    }
+  ],
+  "max_final_joint_rotation_change_deg": 2.9460875428067825,
+  "mean_final_joint_rotation_change_deg": 0.22554091159668604,
+  "equal_prefix": true,
+  "baseline_nearest_finger_vertex_median_cm_generated_frames": 0.8009881366388482,
+  "guided_nearest_finger_vertex_median_cm_generated_frames": 0.9455018872716381
+}

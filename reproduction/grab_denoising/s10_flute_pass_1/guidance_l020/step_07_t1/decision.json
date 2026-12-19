@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_07_t1",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "22",
+    "52",
+    "14"
+  ],
+  "review": "伸手窗口右手距笛7cm左右，收窄到22–52帧，进一步校正手掌位置，避免在55帧后的分离时段继续牵引。",
+  "preview_review": "受编辑帧均距8.33→6.14cm，手臂前伸斜向桌面。"
+}

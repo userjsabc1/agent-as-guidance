@@ -1,0 +1,129 @@
+{
+  "steps": [
+    {
+      "step": "step_01_t7",
+      "decision": {
+        "case": "waterbottle",
+        "action": "aim",
+        "hand": "right",
+        "frames_1based": [
+          26,
+          96
+        ],
+        "cap_deg": 18.0,
+        "note": "\u74f6\u4f53\u79bb\u684c\u5e76\u5927\u5e45\u503e\u659c\u65f6\uff0c\u53f3\u4fa7\u624b\u6307\u6574\u4f53\u8f83\u8fd1\u4f46\u6709\u660e\u663e\u95f4\u9699\u3002\u4ee5\u6700\u8fd1\u74f6\u9762\u4e3a\u76ee\u6807\uff0c\u901a\u8fc7\u80a9\u8098\u534f\u540c\u65cb\u8f6c\u5f15\u5bfc\u53f3\u624b\u3002"
+      },
+      "max_candidate_deg": 16.9017
+    },
+    {
+      "step": "step_02_t6",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          24,
+          98
+        ],
+        "cap_deg": 27.0,
+        "note": "\u53f3\u638c\u5728\u74f6\u4f53\u62ac\u5347\u4e0e\u503e\u5012\u671f\u95f4\u660e\u663e\u6f02\u79fb\uff1b\u5728\u74f6\u4f53\u5c40\u90e8\u5750\u6807\u4e0b\u4f30\u8ba1\u6301\u63e1\u4f4d\u7f6e\uff0c\u4ee5\u65f6\u53d8\u80a9\u8098\u9006\u8fd0\u52a8\u5b66\u4fdd\u6301\u63e1\u70b9\u3002"
+      },
+      "max_candidate_deg": 25.7445
+    },
+    {
+      "step": "step_03_t5",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          23,
+          98
+        ],
+        "cap_deg": 32.0,
+        "note": "\u7b2c86\u201395\u5e27\u74f6\u5b50\u4ecd\u5728\u4e0b\u964d\u5e76\u65cb\u56de\uff0c\u4f46\u6301\u74f6\u4fa7\u624b\u8fdc\u79bb\uff0c\u6269\u5927\u9006\u8fd0\u52a8\u5b66\u4fee\u6b63\u8303\u56f4\u4ee5\u7ef4\u6301\u503e\u5012\u7ed3\u675f\u65f6\u7684\u63e1\u6301\u3002"
+      },
+      "max_candidate_deg": 27.0818
+    },
+    {
+      "step": "step_04_t4",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          22,
+          98
+        ],
+        "cap_deg": 38.0,
+        "note": "\u7b2c76\u201395\u5e27\u74f6\u8f74\u503e\u659c\u540e\u56de\u6b63\uff0c\u6301\u74f6\u624b\u4ecd\u4e0e\u74f6\u5206\u79bb\uff1b\u8c03\u6574\u53f3\u80a9\u4e0e\u8098\uff0c\u4f7f\u624b\u638c\u8ddf\u968f\u540c\u4e00\u74f6\u4f53\u5c40\u90e8\u63e1\u70b9\u76f4\u81f3\u56de\u684c\u3002"
+      },
+      "max_candidate_deg": 30.6085
+    },
+    {
+      "step": "step_05_t3",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          22,
+          98
+        ],
+        "cap_deg": 38.0,
+        "note": "\u63d0\u74f6\u521d\u671f\u624b\u6307\u5df2\u8f83\u63a5\u8fd1\uff0c\u503e\u5012\u4e0e\u56de\u6b63\u95f4\u9699\u5374\u5927\u81f3\u7ea625\u201337\u5398\u7c73\u3002\u7528\u74f6\u4e0a\u56fa\u5b9a\u63e1\u70b9\u4f5c\u76ee\u6807\uff0c\u5728\u8fde\u7eed\u5e27\u6821\u6b63\u80a9\u8098\u3002"
+      },
+      "max_candidate_deg": 32.0743
+    },
+    {
+      "step": "step_06_t2",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          44,
+          98
+        ],
+        "cap_deg": 38.0,
+        "note": "\u524d\u534a\u6bb5\u53f3\u624b\u5df2\u9760\u8fd1\u74f6\uff1b\u4e3b\u8981\u4fee\u6b63\u6301\u74f6\u540e\u534a\u6bb5\uff0c\u5c24\u5176\u503e\u5012\u81f3\u653e\u56de\u65f6\u53f3\u624b\u6f02\u79bb\u7684\u4f4d\u7f6e\uff0c\u4fdd\u7559\u521d\u6b21\u6293\u53d6\u3002"
+      },
+      "max_candidate_deg": 25.3987
+    },
+    {
+      "step": "step_07_t1",
+      "decision": {
+        "case": "waterbottle",
+        "action": "anchor",
+        "hand": "right",
+        "frames_1based": [
+          57,
+          98
+        ],
+        "cap_deg": 29.0,
+        "note": "\u7b2c36\u201345\u5e27\u5df2\u6709\u8fd1\u8ddd\u79bb\u63e1\u6301\uff0c\u5c06\u7f16\u8f91\u96c6\u4e2d\u4e8e\u503e\u5012\u524d\u5915\u81f3\u56de\u653e\uff0c\u968f\u74f6\u65cb\u8f6c\u5e26\u52a8\u53f3\u81c2\uff0c\u5c3d\u91cf\u5ef6\u7eed\u74f6\u63e1\u6301\u3002"
+      },
+      "max_candidate_deg": 16.3506
+    },
+    {
+      "step": "step_08_t0",
+      "decision": {
+        "case": "waterbottle",
+        "action": "aim",
+        "hand": "right",
+        "frames_1based": [
+          76,
+          96
+        ],
+        "cap_deg": 18.0,
+        "note": "\u521d\u6b21\u6293\u74f6\u548c\u503e\u5012\u5f00\u59cb\u65f6\u53f3\u624b\u57fa\u672c\u8d34\u5408\uff1b\u74f6\u4f53\u65cb\u56de\u5c1a\u672a\u843d\u684c\u65f6\u51fa\u73b0\u6570\u5398\u7c73\u7a7a\u9699\u3002\u53ea\u5728\u6b64\u6bb5\u8ba9\u53f3\u624b\u9760\u8fd1\u74f6\u9762\uff0c\u5141\u8bb8\u843d\u684c\u540e\u677e\u5f00\u3002"
+      },
+      "max_candidate_deg": 8.135
+    }
+  ],
+  "max_final_joint_rotation_change_deg": 4.183450848544875,
+  "mean_final_joint_rotation_change_deg": 0.3816731433801147,
+  "equal_prefix": true,
+  "baseline_nearest_finger_vertex_median_cm_generated_frames": 0.515819346503771,
+  "guided_nearest_finger_vertex_median_cm_generated_frames": 0.2753218173487581
+}

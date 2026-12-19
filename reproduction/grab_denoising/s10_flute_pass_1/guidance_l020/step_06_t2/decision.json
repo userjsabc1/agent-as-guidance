@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_06_t2",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "21",
+    "53",
+    "22"
+  ],
+  "review": "帧25–54伸手后仍有9–12cm的指关节间隔。集中到移动开始后的持物区，使用较小的肩肘变化跟随笛面。",
+  "preview_review": "受影响帧均距13.22→9.99cm，近桌时手腕朝向延续前后姿势。"
+}

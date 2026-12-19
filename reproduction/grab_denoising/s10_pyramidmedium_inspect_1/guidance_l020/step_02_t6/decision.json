@@ -1,0 +1,26 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_02_t6",
+  "decision": "grip",
+  "action": "grip",
+  "frames_inclusive_1based": [
+    25,
+    66
+  ],
+  "side": "right",
+  "reason": "During the initial approach the right finger bases remain about 22\u201325 cm from the object in frames 26\u201355, while the left hand is farther away. Guide the right arm toward the near surface during the approach.",
+  "edits": [
+    "Damped two-joint CCD toward nearest object surface with palm thickness allowance and smooth frame boundaries."
+  ],
+  "rot_limit_deg": 16.0,
+  "median_head_direction_error_deg_before_after": [
+    61.38,
+    61.38
+  ],
+  "median_finger_base_surface_gap_cm_before_after": [
+    25.58,
+    23.44
+  ],
+  "reloaded_candidate": true
+}

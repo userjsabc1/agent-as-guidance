@@ -1,0 +1,27 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_07_t1",
+  "decision": "reachlook",
+  "action": "reachlook",
+  "frames_inclusive_1based": [
+    62,
+    115
+  ],
+  "side": "left",
+  "reason": "The left hand comes from over 50 cm away into a two-hand inspection pose after frame 65, but its finger bases hover about 15\u201322 cm from the mesh. Turn the face and bring the left palm to the near side as it joins, without changing the established right-hand reach.",
+  "edits": [
+    "Frame-local target direction from the head to the transformed solid centroid, limited geodesic head reorientation with temporal smoothing.",
+    "Damped two-joint CCD toward nearest object surface with palm thickness allowance and smooth frame boundaries."
+  ],
+  "rot_limit_deg": 15.0,
+  "median_head_direction_error_deg_before_after": [
+    39.83,
+    28.49
+  ],
+  "median_finger_base_surface_gap_cm_before_after": [
+    20.12,
+    12.87
+  ],
+  "reloaded_candidate": true
+}

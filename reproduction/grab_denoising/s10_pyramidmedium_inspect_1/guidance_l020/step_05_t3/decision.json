@@ -1,0 +1,27 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_05_t3",
+  "decision": "reachlook",
+  "action": "reachlook",
+  "frames_inclusive_1based": [
+    52,
+    115
+  ],
+  "side": "right",
+  "reason": "In the later half the pyramid lies within 33\u201341 cm of the head, yet both hands recede and the facing offset rises to about 75 degrees. Shape the right arm and head together during this close inspection, fading near the endpoint.",
+  "edits": [
+    "Frame-local target direction from the head to the transformed solid centroid, limited geodesic head reorientation with temporal smoothing.",
+    "Damped two-joint CCD toward nearest object surface with palm thickness allowance and smooth frame boundaries."
+  ],
+  "rot_limit_deg": 23.0,
+  "median_head_direction_error_deg_before_after": [
+    62.24,
+    44.36
+  ],
+  "median_finger_base_surface_gap_cm_before_after": [
+    28.94,
+    24.48
+  ],
+  "reloaded_candidate": true
+}

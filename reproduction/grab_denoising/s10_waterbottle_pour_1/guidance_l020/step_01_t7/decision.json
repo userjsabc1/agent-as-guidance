@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "aim",
+  "hand": "right",
+  "frames_1based": [
+    26,
+    96
+  ],
+  "cap_deg": 18.0,
+  "note": "瓶体离桌并大幅倾斜时，右侧手指整体较近但有明显间隙。以最近瓶面为目标，通过肩肘协同旋转引导右手。"
+}
