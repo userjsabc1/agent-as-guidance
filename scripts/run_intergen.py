@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from agent_guidance import CommandAgent, Schedule, TraceWriter, ViewAgent, guided_sample_x0  # noqa: E402
+from agent_guidance import CommandAgent, Schedule, TraceWriter, ViewAgent, guided_sample_x0, revise_final  # noqa: E402
 from agent_guidance.remote import RemoteGenerator  # noqa: E402
 from baselines.intergen import LAYOUT  # noqa: E402
 
@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--last", type=float, default=1.0)
     ap.add_argument("--every", type=int, default=5)
     ap.add_argument("--no-tools", action="store_true")
+    ap.add_argument("--final-only", action="store_true", help="control: agent edits the finished sample once")
     ap.add_argument("--max-commands", type=int, default=4)
     args = ap.parse_args()
 
@@ -68,9 +69,14 @@ def main():
     )
     agent = ViewAgent(inner, gen.to_agent, gen.from_agent)
     t0 = time.time()
-    with TraceWriter(out / "trace.jsonl", {"prompt": args.prompt, "seed": args.seed, "model": args.model, "every": args.every}) as tr:
-        guided = guided_sample_x0(gen.predict_x0, gen.step_from_x0, x_T, n, agent, args.prompt, layout=LAYOUT,
-                                  schedule=Schedule(args.first, args.last, args.every), trace=tr)
+    meta = {"prompt": args.prompt, "seed": args.seed, "model": args.model,
+            "mode": "final_only" if args.final_only else "guided", "every": args.every}
+    with TraceWriter(out / "trace.jsonl", meta) as tr:
+        if args.final_only:
+            guided = revise_final(plain, agent, args.prompt, layout=LAYOUT, trace=tr)
+        else:
+            guided = guided_sample_x0(gen.predict_x0, gen.step_from_x0, x_T, n, agent, args.prompt, layout=LAYOUT,
+                                      schedule=Schedule(args.first, args.last, args.every), trace=tr)
     np.save(out / "guided.npy", gen.to_agent(guided))
     gen.close()
 
