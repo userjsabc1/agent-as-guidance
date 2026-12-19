@@ -16,7 +16,10 @@ x_t --agent revises--> x_t' --denoise one step--> x_{t-1}
 | `agent_guidance/agents.py` | `CommandAgent` (external coding-agent CLI through a per-step workspace), `NoOpAgent` |
 | `agent_guidance/trace.py` | JSONL record per motion: step, frames/dims changed, delta norm, agent notes, seconds |
 | `baselines/` | One adapter per generator, exposing `denoise_step(x, step)`; see [baselines/README.md](baselines/README.md) |
-| `docs/` | Proposal, resource plan |
+| `docs/` | Proposal, experiment plan, resource plan, pilot findings |
+| `baselines/intergen_tools.py` | Measurement/edit helpers handed to the agent as `tools.py` |
+| `baselines/serve.py`, `agent_guidance/remote.py` | Run the generator on a remote GPU over ssh |
+| `scripts/run_intergen.py` | Plain vs agent-guided sampling for one prompt |
 | `third_party/`, `data/`, `checkpoints/`, `outputs/` | Git-ignored: upstream repos, datasets, weights, results |
 
 ## Use

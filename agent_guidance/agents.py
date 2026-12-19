@@ -7,6 +7,7 @@ swapping it (the "change the agent's model" ablation) needs no code change.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -41,6 +42,13 @@ instruction, and fix what does not. Then write:
   or "ok"), "edits" (what you changed and why)
 
 If nothing needs fixing, save the input unchanged.
+{extra}"""
+
+TOOLS_NOTE = """
+tools.py in this directory already implements the measurements and smooth edits you
+are likely to need. Start with `python3 tools.py summary`, read its docstring for the
+editing helpers, and prefer them over writing code from scratch. Aim to finish in at
+most {max_commands} shell commands.
 """
 
 
@@ -66,6 +74,8 @@ class CommandAgent:
         show_instruction: bool = True,
         show_condition: bool = True,
         show_step: bool = True,
+        tools_file: "Optional[str | Path]" = None,
+        max_commands: int = 4,
     ):
         self.command = list(command)
         self.workdir = Path(workdir) if workdir else None
@@ -74,6 +84,9 @@ class CommandAgent:
         self.show_instruction = show_instruction
         self.show_condition = show_condition
         self.show_step = show_step
+        # optional helper module copied into each workspace as tools.py
+        self.tools_file = Path(tools_file) if tools_file else None
+        self.max_commands = max_commands
 
     def revise(self, ctx: StepContext) -> Revision:
         ws = self._workspace(ctx)
@@ -93,6 +106,10 @@ class CommandAgent:
                 indent=2,
             )
         )
+        extra = ""
+        if self.tools_file is not None:
+            shutil.copy(self.tools_file, ws / "tools.py")
+            extra = TOOLS_NOTE.format(max_commands=self.max_commands)
         (ws / TASK_FILE).write_text(
             TASK_TEMPLATE.format(
                 state_in=STATE_IN,
@@ -102,10 +119,14 @@ class CommandAgent:
                 step=step,
                 num_steps=num_steps,
                 instruction=instruction,
+                extra=extra,
             )
         )
         proc = subprocess.run(self.command, cwd=ws, capture_output=True, text=True, timeout=self.timeout)
         record: Dict[str, Any] = {"workspace": str(ws), "returncode": proc.returncode}
+        usage = _usage_from_jsonl(proc.stdout)
+        if usage:
+            record["usage"] = usage
         out = ws / STATE_OUT
         if proc.returncode != 0 or not out.exists():
             # A failed agent call must not corrupt the sample: fall back to the unrevised state.
@@ -125,3 +146,36 @@ class CommandAgent:
         ws = self.workdir / f"step_{ctx.step:04d}"
         ws.mkdir(parents=True, exist_ok=True)
         return ws
+
+
+def _usage_from_jsonl(stdout: str) -> Dict[str, int]:
+    """Sum token usage and count shell commands from a JSONL event stream (e.g. `codex exec --json`)."""
+    total: Dict[str, int] = {}
+    for line in stdout.splitlines():
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        for k, v in (ev.get("usage") or {}).items():
+            if isinstance(v, int):
+                total[k] = total.get(k, 0) + v
+        if ev.get("type") == "item.completed" and (ev.get("item") or {}).get("type") == "command_execution":
+            total["commands"] = total.get("commands", 0) + 1
+    return total
+
+
+class ViewAgent:
+    """Shows the inner agent a converted view of the state (e.g. de-normalised joints)
+    and converts its revision back."""
+
+    def __init__(self, inner, to_view, from_view):
+        self.inner, self.to_view, self.from_view = inner, to_view, from_view
+
+    def revise(self, ctx: StepContext) -> Revision:
+        view = self.to_view(ctx.x_t)
+        rev = self.inner.revise(StepContext(ctx.instruction, ctx.condition, ctx.step, ctx.num_steps, view, ctx.layout))
+        if np.array_equal(np.asarray(rev.x_t), view):
+            return Revision(ctx.x_t, rev.record)  # untouched: avoid round-trip error
+        return Revision(self.from_view(np.asarray(rev.x_t, dtype=view.dtype)), rev.record)
