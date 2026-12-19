@@ -99,12 +99,23 @@ class InterGenAdapter:
             )
         return out["pred_xstart"].float().cpu().numpy()
 
-    def step_from_x0(self, x: np.ndarray, x0: np.ndarray, step: int) -> np.ndarray:
-        """Deterministic DDIM (eta=0) update, same as InterGen's ddim_sample."""
+    def step_from_x0(self, x: np.ndarray, x0: np.ndarray, step: int, x0_for_eps: Optional[np.ndarray] = None) -> np.ndarray:
+        """Deterministic DDIM (eta=0) update, same as InterGen's ddim_sample.
+
+        `x0_for_eps`: take the noise estimate from this prediction instead of `x0`
+        (i.e. keep the model's own eps when `x0` has been revised).
+        """
         d = self.diffusion
-        eps = (np.sqrt(1.0 / d.alphas_cumprod[step]) * x - x0) / np.sqrt(1.0 / d.alphas_cumprod[step] - 1.0)
+        ref = x0 if x0_for_eps is None else x0_for_eps
+        eps = (np.sqrt(1.0 / d.alphas_cumprod[step]) * x - ref) / np.sqrt(1.0 / d.alphas_cumprod[step] - 1.0)
         a_prev = d.alphas_cumprod_prev[step]
         return (x0 * np.sqrt(a_prev) + np.sqrt(1.0 - a_prev) * eps).astype(np.float32)
+
+    def edit_gain(self, step: int, keep_eps: bool = False) -> float:
+        """Fraction of an x0 edit that reaches x_{t-1} in one DDIM step."""
+        d = self.diffusion
+        a, a_prev = d.alphas_cumprod[step], d.alphas_cumprod_prev[step]
+        return float(np.sqrt(a_prev) - (0.0 if keep_eps else np.sqrt(1.0 - a_prev) * np.sqrt(a / (1.0 - a))))
 
     def denoise_step(self, x: np.ndarray, step: int) -> np.ndarray:
         return self.step_from_x0(x, self.predict_x0(x, step), step)

@@ -100,14 +100,19 @@ def guided_sample_x0(
     layout: str = "",
     schedule: Schedule = Schedule(),
     trace: Optional[TraceWriter] = None,
+    keep_eps: bool = False,
 ) -> np.ndarray:
     """Variant for x0-prediction generators: the agent revises the predicted clean
     motion x0_hat (readable from the first step), and the sampler steps from the
     revised prediction:  x_t -> x0_hat --agent--> x0_hat' -> x_{t-1}.
+
+    `keep_eps`: step with the model's own noise estimate (from the unrevised x0_hat)
+    instead of re-deriving it from the revised one. Re-deriving cancels most of the
+    edit in a deterministic sampler; `step_from_x0` must then accept a 4th argument.
     """
     x = np.asarray(x_T)
     for step in range(num_steps - 1, -1, -1):
-        x0 = np.asarray(predict_x0(x, step))
+        x0 = x0_model = np.asarray(predict_x0(x, step))
         if agent is not None and schedule.active(step, num_steps):
             ctx = StepContext(instruction, condition or {}, step, num_steps, x0.copy(), layout)
             t0 = time.time()
@@ -116,7 +121,10 @@ def guided_sample_x0(
             if trace is not None:
                 trace.log_step(step, x0, x0_new, rev.record, time.time() - t0)
             x0 = x0_new
-        x = np.asarray(step_from_x0(x, x0, step))
+        if keep_eps and x0 is not x0_model:
+            x = np.asarray(step_from_x0(x, x0, step, x0_model))
+        else:
+            x = np.asarray(step_from_x0(x, x0, step))
     return x
 
 

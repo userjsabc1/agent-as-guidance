@@ -164,6 +164,33 @@ def summary(x, contact=0.10, overlap=0.04):
     return "\n".join(lines)
 
 
+def metrics(x, contact=0.10, overlap=0.04):
+    """Numbers for screening and comparison (not shown to the agent by default)."""
+    j = joints(x)
+    d = np.linalg.norm(j[:, 0, :, None] - j[:, 1, None], axis=-1)  # [T, 22, 22]
+    hh = d[:, [20, 21]][:, :, [20, 21]]
+    hmin = hh.min(axis=(1, 2))
+    a, b = divmod(int(hh.min(axis=0).argmin()), 2)
+    body = [i for i in range(22) if JOINTS[i] not in HANDS]
+    dbody = d[:, body][:, :, body].min(axis=(1, 2))
+    feet = [jid(f) for f in FEET]
+    vel = np.diff(j, axis=0) * FPS  # [T-1, 2, 22, 3]
+    jerk = np.diff(j, n=3, axis=0) * FPS**3
+    fore = np.stack([np.linalg.norm(j[:, :, jid(w)] - j[:, :, jid(PARENT[w])], axis=-1) for w in HANDS], -1)  # [T, 2, 2]
+    return {
+        "hand_min": float(hmin.min()),
+        "hand_min_frame": int(hmin.argmin()),
+        "hand_pair": [HANDS[a], HANDS[b]],
+        "hand_contact_frames": int((hmin < contact).sum()),
+        "body_overlap_frames": int((dbody < overlap).sum()),
+        "body_min": float(dbody.min()),
+        "floor_pen_frames": int((j[:, :, feet, 1].min(axis=(1, 2)) < -0.03).sum()),
+        "max_speed": float(np.linalg.norm(vel, axis=-1).max()),
+        "wrist_jerk": float(np.linalg.norm(jerk[:, :, [20, 21]], axis=-1).mean()),
+        "forearm_len_std_cm": float(fore.std(axis=0).max() * 100),
+    }
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "summary":
         print(summary(load(sys.argv[2] if len(sys.argv) > 2 else "x_t.npy")))
