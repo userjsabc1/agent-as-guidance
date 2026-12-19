@@ -191,6 +191,25 @@ def metrics(x, contact=0.10, overlap=0.04):
     }
 
 
+TORSO = ["spine1", "spine2", "spine3", "neck", "l_collar", "r_collar", "l_shoulder", "r_shoulder"]
+BODY = [n for n in JOINTS if n not in HANDS + FEET]
+
+
+def contact_frames(x, src, dst, contact=0.10):
+    """Contact between person A's `src` joints and person B's `dst` joints, taking the
+    better of the two role assignments (A=0/B=1 or A=1/B=0). Returns (frames, min_dist)."""
+    j = joints(x)
+    s, d = [jid(n) for n in src], [jid(n) for n in dst]
+    best = None
+    for a, b in ((0, 1), (1, 0)):
+        pa, pb = j[:, a][:, s], j[:, b][:, d]  # [T, |s|, 3], [T, |d|, 3]
+        dist = np.linalg.norm(pa[:, :, None] - pb[:, None], axis=-1).min(axis=(1, 2))
+        cand = (int((dist < contact).sum()), float(dist.min()))
+        if best is None or cand > best:
+            best = cand
+    return best
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "summary":
         print(summary(load(sys.argv[2] if len(sys.argv) > 2 else "x_t.npy")))
