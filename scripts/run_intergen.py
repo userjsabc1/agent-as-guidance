@@ -52,6 +52,12 @@ def main():
 
     codex_home = out / "codex_home"
     codex_home.mkdir(exist_ok=True)
+    # seed the isolated CODEX_HOME with existing credentials so the agent can authenticate
+    src_home = Path(os.environ.get("CODEX_HOME_SRC", Path.home() / ".codex"))
+    for name in ("auth.json", "config.toml"):
+        f = src_home / name
+        if f.exists() and not (codex_home / name).exists():
+            (codex_home / name).write_bytes(f.read_bytes())
     os.environ["CODEX_HOME"] = str(codex_home)
     inner = CommandAgent(
         ["codex", "exec", "-m", args.model, "-s", "workspace-write", "--skip-git-repo-check", "--json",
