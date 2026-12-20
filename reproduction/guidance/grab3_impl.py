@@ -1,4 +1,8 @@
 import time,copy
+import os
+import shlex
+import shutil
+import sys
 from scipy.spatial.transform import Rotation
 from scipy.spatial import cKDTree
 from hoidini.amasstools.geometry import matrix_to_axis_angle
@@ -6,10 +10,32 @@ from hoidini.datasets.grab.grab_utils import get_table_params
 from pathlib import Path
 import cv2,imageio_ffmpeg,subprocess
 F=folder
-template=(root/'s10_flute_pass_1'/'PROMPT.md').read_text()
-from string import Formatter
+default_template = root / 's10_flute_pass_1' / 'PROMPT.md'
+template_path = Path(os.environ.get('HOI_PROMPT_TEMPLATE', default_template)).expanduser()
+template = template_path.read_text(encoding='utf-8')
+context_frames = y['prefix'].shape[-1]
+blender = os.environ.get('HOI_BLENDER') or shutil.which('blender') or 'blender'
+
 def prompt_at(n):
-    fields=dict(text_prompt=action_prompt,model_name='HOIDiNi',sampler_name='DDIM',sampling_stage='人体动作生成，本次优化噪声的反向采样链',step_index=n+1,num_steps=8,timestep=7-n,scene_entities='人体、'+obj_name+'、桌面',num_frames=115,fps=20,context_frames=15,editable_scope='索引 15:115 帧的 pose_axis_angle[:,1:52,:]，保持人体根部位姿、物体位姿及前缀',body_model='SMPL-X',num_joints=52,up_axis='Z',root_translation_key='root_xyz',body_pose_key='pose_axis_angle',object_translation_key='object_xyz',object_rotation_key='object_axis_angle',joint_layout='索引 0–21 身体，22–36 左手，37–51 右手',fk_joints_path='fk_joints.npy',scene_path='../scene.npz',scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面')
+    fields = dict(
+        python_executable=shlex.quote(sys.executable),
+        blender_executable=shlex.quote(os.path.expanduser(blender)),
+        text_prompt=action_prompt,
+        model_name='HOIDiNi',
+        sampler_name='DDIM',
+        sampling_stage='人体动作生成，本次优化噪声的反向采样链',
+        step_index=n + 1,
+        num_steps=diff.num_timesteps,
+        timestep=diff.num_timesteps - 1 - n,
+        scene_entities='人体、' + obj_name + '、桌面',
+        num_frames=115, fps=20, context_frames=context_frames,
+        body_model='SMPL-X', num_joints=52, up_axis='Z',
+        root_translation_key='root_xyz', body_pose_key='pose_axis_angle',
+        object_translation_key='object_xyz', object_rotation_key='object_axis_angle',
+        joint_layout='索引 0–21 身体，22–36 左手，37–51 右手',
+        fk_joints_path='fk_joints.npy', scene_path='../scene.npz',
+        scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面',
+    )
     return template.format(**fields)
 (F/'prompt_template.md').write_text(template)
 def cpu(a):return a.detach().cpu().numpy()
@@ -97,8 +123,13 @@ def reencode(z,a,c):
         ji=np.flatnonzero(ds.feature_processor.get_features_string_vector()=='joints')
         out[0,ji,0]+= (local.reshape(100,-1)/norm.std[ji]).T
     return out
-def wait_for(p):
-    while not p.exists():time.sleep(.25)
+def read_edit(step_dir, current):
+    edited = np.load(step_dir / 'x_prime.npy', allow_pickle=False)
+    if edited.dtype != current.dtype or edited.shape != current.shape:
+        raise ValueError(f'{step_dir}/x_prime.npy must match x_t.npy in shape and dtype')
+    edited[:context_frames] = current[:context_frames]
+    return edited
+
 @torch.no_grad()
 def sample(mode):
     z=noise.clone()
@@ -114,16 +145,18 @@ def sample(mode):
             while not (sub/'reviewed').exists():
                 if (sub/'preview_request').exists():
                     (sub/'preview_request').unlink()
-                    cand=np.load(sub/'x_prime.npy',allow_pickle=False)
+                    cand=read_edit(sub, a)
                     _,dd=render(cand,sub/'candidate.mp4')
                     np.save(sub/'candidate_dist.npy',dd)
                     np.save(sub/'candidate_fk_joints.npy',_)
                     (sub/'preview_done').touch()
                 time.sleep(.2)
-            b=np.load(sub/'x_prime.npy',allow_pickle=False)
+            b=read_edit(sub, a)
             assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
-            assert b.dtype==a.dtype and b.shape==a.shape and np.array_equal(b[:15],a[:15])
             c=so3_mix(a,b,.2);np.save(sub/'x_guided.npy',c)
+            restored_path = sub / 'x_prime.restored.npy'
+            np.save(restored_path, b)
+            restored_path.replace(sub / 'x_prime.npy')
             zz=reencode(z,a,c)
             actual=to_action(decode(zz))
             rr=Rotation.from_rotvec(actual['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(c['pose_axis_angle'].reshape(-1,3))
