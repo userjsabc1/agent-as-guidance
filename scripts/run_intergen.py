@@ -34,8 +34,10 @@ def main():
     ap.add_argument("--last", type=float, default=1.0)
     ap.add_argument("--every", type=int, default=5)
     ap.add_argument("--no-tools", action="store_true")
+    ap.add_argument("--blend", type=float, default=0.0, help="a in x <- a*x + (1-a)*x_agent; 0 = use the agent edit as is")
     ap.add_argument("--final-only", action="store_true", help="control: agent edits the finished sample once")
     ap.add_argument("--max-commands", type=int, default=4)
+    ap.add_argument("--reasoning", default=None, help="codex model_reasoning_effort, e.g. low/medium/high")
     args = ap.parse_args()
 
     out = Path(args.out).resolve()
@@ -60,9 +62,12 @@ def main():
         if f.exists() and not (codex_home / name).exists():
             (codex_home / name).write_bytes(f.read_bytes())
     os.environ["CODEX_HOME"] = str(codex_home)
+    codex_cmd = ["codex", "exec", "-m", args.model, "-s", "workspace-write", "--skip-git-repo-check", "--json"]
+    if args.reasoning:
+        codex_cmd += ["-c", f"model_reasoning_effort={args.reasoning}"]
+    codex_cmd += ["Follow the instructions in TASK.md in this directory. Use python3 (numpy is installed)."]
     inner = CommandAgent(
-        ["codex", "exec", "-m", args.model, "-s", "workspace-write", "--skip-git-repo-check", "--json",
-         "Follow the instructions in TASK.md in this directory. Use python3 (numpy is installed)."],
+        codex_cmd,
         workdir=out / "steps",
         tools_file=None if args.no_tools else ROOT / "baselines" / "intergen_tools.py",
         max_commands=args.max_commands,
@@ -70,13 +75,13 @@ def main():
     agent = ViewAgent(inner, gen.to_agent, gen.from_agent)
     t0 = time.time()
     meta = {"prompt": args.prompt, "seed": args.seed, "model": args.model,
-            "mode": "final_only" if args.final_only else "guided", "every": args.every}
+            "mode": "final_only" if args.final_only else "guided", "every": args.every, "reasoning": args.reasoning, "blend": args.blend}
     with TraceWriter(out / "trace.jsonl", meta) as tr:
         if args.final_only:
             guided = revise_final(plain, agent, args.prompt, layout=LAYOUT, trace=tr)
         else:
             guided = guided_sample_x0(gen.predict_x0, gen.step_from_x0, x_T, n, agent, args.prompt, layout=LAYOUT,
-                                      schedule=Schedule(args.first, args.last, args.every), trace=tr)
+                                      schedule=Schedule(args.first, args.last, args.every), trace=tr, blend=args.blend)
     np.save(out / "guided.npy", gen.to_agent(guided))
     gen.close()
 

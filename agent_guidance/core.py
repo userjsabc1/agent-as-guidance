@@ -70,10 +70,13 @@ def guided_sample(
     layout: str = "",
     schedule: Schedule = Schedule(),
     trace: Optional[TraceWriter] = None,
+    blend: float = 0.0,
 ) -> np.ndarray:
     """Run the sampler, letting `agent` revise the state before each scheduled step.
 
     `agent=None` is plain sampling through the same code path.
+    `blend` = a in  x <- a * x + (1 - a) * x_agent : the fraction of the sampler's own
+    state that is kept. 0 uses the agent's edit as is.
     """
     x = np.asarray(x_T)
     for step in range(num_steps - 1, -1, -1):
@@ -84,7 +87,7 @@ def guided_sample(
             x_new = _checked(rev.x_t, x)
             if trace is not None:
                 trace.log_step(step, x, x_new, rev.record, time.time() - t0)
-            x = x_new
+            x = _blend(x, x_new, blend)
         x = np.asarray(denoise_step(x, step))
     return x
 
@@ -101,6 +104,7 @@ def guided_sample_x0(
     schedule: Schedule = Schedule(),
     trace: Optional[TraceWriter] = None,
     keep_eps: bool = False,
+    blend: float = 0.0,
 ) -> np.ndarray:
     """Variant for x0-prediction generators: the agent revises the predicted clean
     motion x0_hat (readable from the first step), and the sampler steps from the
@@ -120,7 +124,7 @@ def guided_sample_x0(
             x0_new = _checked(rev.x_t, x0)
             if trace is not None:
                 trace.log_step(step, x0, x0_new, rev.record, time.time() - t0)
-            x0 = x0_new
+            x0 = _blend(x0, x0_new, blend)
         if keep_eps and x0 is not x0_model:
             x = np.asarray(step_from_x0(x, x0, step, x0_model))
         else:
@@ -144,6 +148,15 @@ def revise_final(
     if trace is not None:
         trace.log_step(-1, x_0, x_new, rev.record, time.time() - t0)
     return x_new
+
+
+def _blend(x_old: np.ndarray, x_agent: np.ndarray, a: float) -> np.ndarray:
+    """a * x_old + (1 - a) * x_agent; a=0 returns the agent's edit unchanged."""
+    if not 0.0 <= a <= 1.0:
+        raise ValueError(f"blend must be in [0, 1], got {a}")
+    if a == 0.0:
+        return x_agent
+    return (a * x_old + (1.0 - a) * x_agent).astype(x_old.dtype)
 
 
 def _checked(x_new: Any, x_old: np.ndarray) -> np.ndarray:

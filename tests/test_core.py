@@ -71,3 +71,20 @@ def test_command_agent_roundtrip_and_failure(tmp_path):
     failing = CommandAgent([sys.executable, "-c", "raise SystemExit(1)"], workdir=tmp_path / "bad")
     out = guided_sample(toy_denoise, np.ones((1, 4, 3), dtype=np.float32), 1, failing, "x")
     assert np.allclose(out, 0.5)  # falls back to the unrevised state
+
+
+def test_blend_interpolates_between_state_and_agent_edit():
+    import numpy as np
+    from agent_guidance import Revision, Schedule, guided_sample_x0
+
+    class AddOne:
+        def revise(self, ctx):
+            return Revision(ctx.x_t + 1.0, {})
+
+    ident = lambda x, step: x  # predict_x0: the state is its own clean prediction
+    take = lambda x, x0, step: x0  # step: move to the (possibly revised) prediction
+    x = np.zeros((1, 4, 2, 3), dtype=np.float32)
+    full = guided_sample_x0(ident, take, x, 2, AddOne(), "", schedule=Schedule(0.0, 1.0, 1))
+    half = guided_sample_x0(ident, take, x, 2, AddOne(), "", schedule=Schedule(0.0, 1.0, 1), blend=0.5)
+    none = guided_sample_x0(ident, take, x, 2, AddOne(), "", schedule=Schedule(0.0, 1.0, 1), blend=1.0)
+    assert np.allclose(full, 2.0) and np.allclose(half, 1.0) and np.allclose(none, 0.0)
