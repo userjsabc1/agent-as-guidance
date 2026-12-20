@@ -199,12 +199,20 @@ def sample(mode):
         if mode=='guided':
             z,_=edit_state(n,t,z)
         z=diff.ddim_sample(model,z,tick,clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
-    return to_action(decode(z))
+    sample.last=decode(z)
+    return to_action(sample.last)
+def save_eval_state(path):
+    """SmplData of the last sampled motion, in the form hoidini/eval expects (see metrics_cases.py)."""
+    sd=copy.copy(sample.last);sd.trans_obj=first[0].trans_obj;sd.poses_obj=first[0].poses_obj
+    torch.save(sd.to('cpu'),path)
 control=sample('baseline')
 raw=to_action(second[0])
 rot_error=(Rotation.from_rotvec(control['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(raw['pose_axis_angle'].reshape(-1,3))).magnitude().max()
 assert rot_error<.001,rot_error
-np.save(F/'baseline.npy',control);np.save(F/'baseline_dist.npy',render(control,F/'baseline.mp4')[1])
+np.save(F/'baseline.npy',control);save_eval_state(F/'base_sd.pt')
+if os.environ.get('HOI_BASELINE_ONLY'):
+    print('GUIDANCE COMPLETE',flush=True);sys.exit(0)
+np.save(F/'baseline_dist.npy',render(control,F/'baseline.mp4')[1])
 result=sample('guided')
-np.save(F/'final.npy',result);np.save(F/'guided_dist.npy',render(result,F/'guided.mp4')[1])
+np.save(F/'final.npy',result);save_eval_state(F/'guided_sd.pt');np.save(F/'guided_dist.npy',render(result,F/'guided.mp4')[1])
 print('GUIDANCE COMPLETE',flush=True)

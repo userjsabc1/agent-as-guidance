@@ -1,0 +1,60 @@
+{
+  "base": {
+    "n": 3,
+    "fid": 0.7749798693894246,
+    "ave": 0.169639240950346,
+    "ira_percent": 66.66666666666667,
+    "diversity": 0.7210127711296082,
+    "geometry": {
+      "mean_penetration_dist": -0.005169114425964245,
+      "mean_float_dist": 0.04723059084220168,
+      "std_penetration_dist": 0.0011243293983292419,
+      "std_float_dist": 0.06363244039325566,
+      "penetration_frame_ratio": 0.4777777777777778,
+      "float_frame_ratio": 0.13333333333333333
+    },
+    "cases": {
+      "s10/flute_pass_1": {
+        "ave": 0.41654735803604126,
+        "rank": 1
+      },
+      "s10/pyramidmedium_inspect_1": {
+        "ave": 0.050341371446847916,
+        "rank": 1
+      },
+      "s10/waterbottle_pour_1": {
+        "ave": 0.042028993368148804,
+        "rank": 18
+      }
+    }
+  },
+  "guided": {
+    "n": 3,
+    "fid": 0.7583381908211861,
+    "ave": 0.1640774259964625,
+    "ira_percent": 66.66666666666667,
+    "diversity": 0.7301362156867981,
+    "geometry": {
+      "mean_penetration_dist": -0.006131150150030543,
+      "mean_float_dist": 0.04177573882065502,
+      "std_penetration_dist": 0.00023620558283350376,
+      "std_float_dist": 0.036175269815355196,
+      "penetration_frame_ratio": 0.5222222222222223,
+      "float_frame_ratio": 0.15555555555555556
+    },
+    "cases": {
+      "s10/flute_pass_1": {
+        "ave": 0.4079553186893463,
+        "rank": 1
+      },
+      "s10/pyramidmedium_inspect_1": {
+        "ave": 0.04005061835050583,
+        "rank": 1
+      },
+      "s10/waterbottle_pour_1": {
+        "ave": 0.04422634094953537,
+        "rank": 15
+      }
+    }
+  }
+}

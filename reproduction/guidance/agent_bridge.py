@@ -166,6 +166,7 @@ class Bridge:
         self.ldir.mkdir(parents=True, exist_ok=True)
         self.log = f"logs/{a.tag}_{a.case}.log"
         self.steps = {int(x) for x in a.steps.split(",") if x}
+        self.history = []   # what the editor did in earlier steps of this case, shown to it as previous_steps.json
         self.fk = None
         if a.retarget:
             import sys
@@ -191,6 +192,15 @@ class Bridge:
                f"HOI_ALPHA={a.alpha} HOI_BLENDER={shlex.quote(str(HERE / 'blender_headless.sh'))}")
         if a.body_models:
             env += " HOI_SCENE_NOTE=" + shlex.quote(BODY_MODEL_NOTE)
+        if a.cases:
+            env += f" HOI_CASES={a.cases}"
+        if a.edit_space:
+            env += f" HOI_EDIT_SPACE={a.edit_space}"
+        if a.prompt_template:
+            name = Path(a.prompt_template).name
+            r.sh("mkdir -p reproduction/guidance/prompts")
+            r.rsync(str(Path(a.prompt_template).expanduser()), f"reproduction/guidance/prompts/{name}", pull=False)
+            env += f" HOI_PROMPT_TEMPLATE=reproduction/guidance/prompts/{name}"
         cache = f"reproduction/grab_denoising/{a.case}/{a.dno_tag}"
         r.sh(f"mkdir -p {self.rdir} logs && rm -rf {self.rdir}/step_* && "
              f"for f in phase1.pt dno.pt; do [ -f {self.rdir}/$f ] || cp {cache}/$f {self.rdir}/$f 2>/dev/null || true; done && "
@@ -294,7 +304,9 @@ class Bridge:
         # the sampler wrote its own interpreter path; the agent works on this machine
         remote_py = self.r.sh("source reproduction/guidance/hoi_env.sh && echo $HOIPY").strip()
         local_prompt = prompt.replace(shlex.quote(remote_py), shlex.quote(self.a.agent_python)).replace(remote_py, self.a.agent_python)
+        local_prompt = local_prompt.replace("[[HOI_EDIT]]", f"{shlex.quote(self.a.agent_python)} {shlex.quote(str(HERE / 'hoi_edit.py'))}")
         (step / "prompt.local.txt").write_text(local_prompt, encoding="utf-8")
+        (step / "previous_steps.json").write_text(json.dumps(self.history, ensure_ascii=False, indent=1), encoding="utf-8")
 
         stop, previews = threading.Event(), [0]
         th = threading.Thread(target=self.relay_previews, args=(step, rstep, stop, previews), daemon=True)
@@ -315,12 +327,18 @@ class Bridge:
                     "editor": {"model": self.a.model, "reasoning_effort": self.a.effort, "alpha": self.a.alpha},
                     "review": rec.get("message", ""), "previews": previews[0], "bridge": info,
                     "agent": {k: rec.get(k) for k in ("attempt", "returncode", "seconds", "usage", "error") if rec.get(k) is not None}}
+        tool = None
+        if (step / "tool_decision.json").exists():
+            tool = json.loads((step / "tool_decision.json").read_text())
+            decision["tool"] = tool
+        self.history.append({"step": name, "operation": tool, "note": rec.get("message", "")[:600]})
         (step / "decision.json").write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
         self.r.sh(f"rm -f {rstep}/preview_request")
         self.r.rsync(str(step / "x_prime.npy"), f"{rstep}/x_prime.npy", pull=False)
         self.r.rsync(str(step / "decision.json"), f"{rstep}/decision.json", pull=False)
         self.r.sh(f"touch {rstep}/reviewed")
         u = rec.get("usage", {})
+        log(f"{name}: tool {tool and (tool['action'], tool.get('hand'), tool.get('frames_1based'), tool.get('cap_deg'))}")
         log(f"{name}: {rec.get('seconds')}s, in {u.get('input_tokens', 0)} out {u.get('output_tokens', 0)} tok, "
             f"{u.get('commands', 0)} cmds, {previews[0]} previews, frames changed {info.get('frames_changed')}, "
             f"reverted {info.get('reverted')}, fallback {info.get('fallback')}")
@@ -354,6 +372,9 @@ def main():
     ap.add_argument("--agent-python", default=str(Path("~/ein_kerem_runs/agent_env/bin/python").expanduser()))
     ap.add_argument("--body-models", default=None,
                     help="local directory holding smplx/SMPLX_NEUTRAL.npz; linked next to scene.npz and described in the prompt")
+    ap.add_argument("--cases", default=None, help="case list file name under grab_denoising (sets HOI_CASES)")
+    ap.add_argument("--edit-space", default=None, choices=["xt", "x0"])
+    ap.add_argument("--prompt-template", default=None, help="local prompt template; [[HOI_EDIT]] becomes the tool command")
     ap.add_argument("--steps", default="1,2,3,4,5,6,7,8", help="denoising steps the agent edits; the others pass through")
     ap.add_argument("--retarget", action="store_true",
                     help="retarget edits that move the object or root onto the real object path (needs --body-models)")
