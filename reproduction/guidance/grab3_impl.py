@@ -34,7 +34,7 @@ def prompt_at(n):
         object_translation_key='object_xyz', object_rotation_key='object_axis_angle',
         joint_layout='索引 0–21 身体，22–36 左手，37–51 右手',
         fk_joints_path='fk_joints.npy', scene_path='../scene.npz',
-        scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面' + os.environ.get('HOI_SCENE_NOTE', ''),
+        scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面',
     )
     return template.format(**fields)
 (F/'prompt_template.md').write_text(template)
@@ -153,7 +153,7 @@ def sample(mode):
                 time.sleep(.2)
             b=read_edit(sub, a)
             assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
-            c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));np.save(sub/'x_guided.npy',c)
+            c=so3_mix(a,b,.2);np.save(sub/'x_guided.npy',c)
             restored_path = sub / 'x_prime.restored.npy'
             np.save(restored_path, b)
             restored_path.replace(sub / 'x_prime.npy')

@@ -1,4 +1,3 @@
-import os
 exec(open('reproduction/guidance/hoi_capture.py').read())
 from functools import partial
 import pickle
@@ -41,7 +40,7 @@ fk_render=SmplModelsFK.create('smplx',115,dev)
 for i,path in enumerate(json.loads((root/'cases.json').read_text())):
     name=path.split('__')[4];subj,act=name.split('_',1)
     if name!=os.environ['CASE_NAME']:continue
-    folder=root/name/os.environ.get('HOI_GUIDANCE_TAG','guidance_l020')
+    folder=root/name/'guidance_l020'
     print('CASE',name,flush=True)
     p=pickle.load(open(path,'rb'))
     job=InferenceJob(grab_seq_path=str(Path(GRAB_DATA_PATH)/subj/(act+'.npz')),text=p['text'],n_frames=115,start_frame=p['start_frame'])
@@ -58,8 +57,8 @@ for i,path in enumerate(json.loads((root/'cases.json').read_text())):
     geom=ci.get_cphoi_geometries_batch(kwargs,n_simplify_object=cfg.n_simplify_object)
     losses1=ci.get_phase1_loss_comps(cfg,None,kwargs,[115])
     losses2=ci.get_phase2_loss_comps(cfg,None,geom)
-    cfg.dno_options_phase1.num_opt_steps=int(os.environ.get('HOI_OPT_STEPS','200'));opt1=ci.instantiate(cfg.dno_options_phase1)
-    cfg.dno_options_phase2.num_opt_steps=int(os.environ.get('HOI_OPT_STEPS','200'));opt2=ci.instantiate(cfg.dno_options_phase2)
+    cfg.dno_options_phase1.num_opt_steps=200;opt1=ci.instantiate(cfg.dno_options_phase1)
+    cfg.dno_options_phase2.num_opt_steps=200;opt2=ci.instantiate(cfg.dno_options_phase2)
     flow=ci.SamplingFlow(cfg,diff,decoder,model,fk,20261219+i,kwargs,[115],(1,norm.n_feats,1,115),tfm,opt1,opt2,losses1,losses2,geom,None)
 
     from pathlib import Path
