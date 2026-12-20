@@ -153,7 +153,7 @@ def sample(mode):
                 time.sleep(.2)
             b=read_edit(sub, a)
             assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
-            c=so3_mix(a,b,.2);np.save(sub/'x_guided.npy',c)
+            c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));np.save(sub/'x_guided.npy',c)
             restored_path = sub / 'x_prime.restored.npy'
             np.save(restored_path, b)
             restored_path.replace(sub / 'x_prime.npy')
