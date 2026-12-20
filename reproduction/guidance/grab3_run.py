@@ -38,7 +38,7 @@ diff=ci.create_gaussian_diffusion(cfg.train,None)
 assert diff.num_timesteps==8
 fk=SmplModelsFK.create('smplx',101,dev)
 fk_render=SmplModelsFK.create('smplx',115,dev)
-for i,path in enumerate(json.loads((root/'cases.json').read_text())):
+for i,path in enumerate(json.loads((root/os.environ.get('HOI_CASES','cases.json')).read_text())):
     name=path.split('__')[4];subj,act=name.split('_',1)
     if name!=os.environ['CASE_NAME']:continue
     folder=root/name/os.environ.get('HOI_GUIDANCE_TAG','guidance_l020')

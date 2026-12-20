@@ -69,8 +69,10 @@ class Remote:
         return self.sh(f"test -e {shlex.quote(path)} && echo y || echo n").strip() == "y"
 
 
-def sanitize(step: Path) -> dict:
-    """Make x_prime.npy acceptable to the sampler. Returns what had to be put back."""
+def sanitize(step: Path, fk=None, write: bool = True) -> "tuple[np.ndarray, dict]":
+    """Turn the agent's x_prime.npy into something the sampler accepts; returns (array, report).
+    With `fk` (retarget.BodyFK), an edit that moved the object or the root is retargeted onto the real
+    object path first, so the hand-object relation the agent built is kept."""
     a = np.load(step / "x_t.npy", allow_pickle=False)
     info = {"reverted": [], "fallback": None}
     try:
@@ -81,10 +83,29 @@ def sanitize(step: Path) -> dict:
             raise ValueError("non-finite values")
     except Exception as e:  # no usable edit: hand back the unedited state
         info["fallback"] = str(e)[:200]
-        np.save(step / "x_prime.npy", a)
-        return info
-    np.save(step / "x_prime.agent.npy", b)  # the agent's edit as written, before anything is put back
+        if write:
+            np.save(step / "x_prime.npy", a)
+        return a, info
+    if write:
+        np.save(step / "x_prime.agent.npy", b)  # the agent's edit as written, before anything is put back
     b = b.copy()
+    moved = any(not np.array_equal(a[k][15:], b[k][15:]) for k in FIXED) or not np.array_equal(
+        a["pose_axis_angle"][15:, 0], b["pose_axis_angle"][15:, 0])
+    if fk is not None and moved:
+        from retarget import retarget
+        raw = b
+        b, info["retarget"] = retarget(a, raw, dict(np.load(step.parent / "scene.npz")), fk)
+        info["agent_change"] = {
+            "root_xyz_max_m": round(float(np.abs(raw["root_xyz"][15:] - a["root_xyz"][15:]).max()), 4),
+            "object_xyz_max_m": round(float(np.abs(raw["object_xyz"][15:] - a["object_xyz"][15:]).max()), 4),
+            "object_rot_max_rad": round(float(np.abs(raw["object_axis_angle"][15:] - a["object_axis_angle"][15:]).max()), 4),
+            "root_orient_max_rad": round(float(np.abs(raw["pose_axis_angle"][15:, 0] - a["pose_axis_angle"][15:, 0]).max()), 4),
+        }
+        delta = np.linalg.norm((b["pose_axis_angle"] - a["pose_axis_angle"]).reshape(len(a), -1), axis=1)
+        info["frames_changed"] = int((delta > 1e-7).sum())
+        if write:
+            np.save(step / "x_prime.npy", b)
+        return b, info
     gen = slice(15, None)
     info["agent_change"] = {
         "root_xyz_max_m": round(float(np.abs(b["root_xyz"][gen] - a["root_xyz"][gen]).max()), 4),
@@ -105,8 +126,9 @@ def sanitize(step: Path) -> dict:
         info["reverted"].append("conditioning_frames")
     delta = np.linalg.norm((b["pose_axis_angle"] - a["pose_axis_angle"]).reshape(len(a), -1), axis=1)
     info["frames_changed"] = int((delta > 1e-7).sum())
-    np.save(step / "x_prime.npy", b)
-    return info
+    if write:
+        np.save(step / "x_prime.npy", b)
+    return b, info
 
 
 def usage_and_text(events: str):
@@ -143,6 +165,13 @@ class Bridge:
         self.ldir = Path(a.local_root).expanduser() / a.tag / a.case
         self.ldir.mkdir(parents=True, exist_ok=True)
         self.log = f"logs/{a.tag}_{a.case}.log"
+        self.steps = {int(x) for x in a.steps.split(",") if x}
+        self.fk = None
+        if a.retarget:
+            import sys
+            sys.path.insert(0, str(HERE))
+            from retarget import BodyFK
+            self.fk = BodyFK(Path(a.body_models).expanduser())
         self.codex_home = self.ldir / ".codex_home"
         self.codex_home.mkdir(exist_ok=True)
         auth = Path.home() / ".codex" / "auth.json"
@@ -187,8 +216,13 @@ class Bridge:
                     b = np.load(step / "x_prime.npy", allow_pickle=False)
                     if b.dtype != a.dtype or b.shape != a.shape:
                         raise ValueError(f"x_prime.npy must match x_t.npy in shape and dtype, got {b.dtype} {b.shape}")
+                    send = step / "x_prime.npy"
+                    if self.fk is not None:  # show the agent the motion as the sampler will take it
+                        arr, _ = sanitize(step, self.fk, write=False)
+                        send = step / ".x_prime.preview.npy"
+                        np.save(send, arr)
                     self.r.sh(f"rm -f {rstep}/preview_done")
-                    self.r.rsync(str(step / "x_prime.npy"), f"{rstep}/x_prime.npy", pull=False)
+                    self.r.rsync(str(send), f"{rstep}/x_prime.npy", pull=False)
                     self.r.sh(f"touch {rstep}/preview_request")
                     t0 = time.time()
                     while not self.r.exists(f"{rstep}/preview_done"):
@@ -245,6 +279,12 @@ class Bridge:
         if self.r.exists(f"{rstep}/reviewed"):
             log(name, "already reviewed")
             return
+        if n not in self.steps:
+            self.r.sh(f"cp {rstep}/x_t.npy {rstep}/x_prime.npy && "
+                      f"echo '{{\"step\": \"{name}\", \"action\": \"no_edit\", \"review\": \"step not assigned to the editor\"}}' > {rstep}/decision.json && "
+                      f"touch {rstep}/reviewed")
+            log(name, "passed through")
+            return
         step.mkdir(parents=True, exist_ok=True)
         self.r.rsync(f"{rstep}/", str(step) + "/", pull=True)
         self.r.rsync(f"{self.rdir}/scene.npz", str(self.ldir / "scene.npz"), pull=True)
@@ -263,7 +303,7 @@ class Bridge:
         stop.set()
         th.join()
 
-        info = sanitize(step) if (step / "x_prime.npy").exists() else {"fallback": "agent wrote no x_prime.npy", "reverted": []}
+        info = sanitize(step, self.fk)[1] if (step / "x_prime.npy").exists() else {"fallback": "agent wrote no x_prime.npy", "reverted": []}
         if not (step / "x_prime.npy").exists():
             shutil.copy(step / "x_t.npy", step / "x_prime.npy")
         text = ""
@@ -314,6 +354,9 @@ def main():
     ap.add_argument("--agent-python", default=str(Path("~/ein_kerem_runs/agent_env/bin/python").expanduser()))
     ap.add_argument("--body-models", default=None,
                     help="local directory holding smplx/SMPLX_NEUTRAL.npz; linked next to scene.npz and described in the prompt")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8", help="denoising steps the agent edits; the others pass through")
+    ap.add_argument("--retarget", action="store_true",
+                    help="retarget edits that move the object or root onto the real object path (needs --body-models)")
     ap.add_argument("--model", default="gpt-6.3-astra")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--step-timeout", type=int, default=2400)

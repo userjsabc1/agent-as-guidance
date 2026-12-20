@@ -130,40 +130,74 @@ def read_edit(step_dir, current):
     edited[:context_frames] = current[:context_frames]
     return edited
 
+def edit_state(n, t, zcur):
+    """Hand the decoded state `zcur` to the editor for step n and return it with the accepted edit applied."""
+    sub=F/f'step_{n+1:02d}_t{t}';sub.mkdir(exist_ok=True)
+    a=to_action(decode(zcur));np.save(sub/'x_t.npy',a)
+    j,dist=render(a,sub/'current.mp4')
+    np.save(sub/'fk_joints.npy',j);np.save(sub/'finger_to_object_m.npy',dist)
+    (sub/'prompt.txt').write_text(prompt_at(n))
+    (sub/'ready').touch()
+    while not (sub/'reviewed').exists():
+        if (sub/'preview_request').exists():
+            (sub/'preview_request').unlink()
+            cand=read_edit(sub, a)
+            _,dd=render(cand,sub/'candidate.mp4')
+            np.save(sub/'candidate_dist.npy',dd)
+            np.save(sub/'candidate_fk_joints.npy',_)
+            (sub/'preview_done').touch()
+        time.sleep(.2)
+    b=read_edit(sub, a)
+    assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
+    c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));np.save(sub/'x_guided.npy',c)
+    restored_path = sub / 'x_prime.restored.npy'
+    np.save(restored_path, b)
+    restored_path.replace(sub / 'x_prime.npy')
+    zz=reencode(zcur,a,c)
+    actual=to_action(decode(zz))
+    rr=Rotation.from_rotvec(actual['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(c['pose_axis_angle'].reshape(-1,3))
+    assert np.max(rr.magnitude())<.001
+    if np.array_equal(a,b):assert torch.equal(zcur,zz)
+    return zz, np.array_equal(a,b)
+
+# HOI_EDIT_SPACE=xt (default): the editor sees and edits the current noisy state, which is then denoised.
+# HOI_EDIT_SPACE=x0: the editor sees and edits the model's prediction of the clean motion at this step; the
+#   next state is rebuilt from the edited prediction with the DDIM update. HOI_EPS=rederive (default) takes
+#   the noise direction implied by the edited prediction, HOI_EPS=keep the one of the model's own prediction.
+#   HOI_EPS=invert rebuilds the next state by DDIM inversion of the edited prediction, so the remaining
+#   deterministic steps reconstruct the edit instead of drifting back to the unedited solution.
+EDIT_SPACE=os.environ.get('HOI_EDIT_SPACE','xt')
+EPS_MODE=os.environ.get('HOI_EPS','rederive')
+KEEP_EPS=EPS_MODE=='keep'
+def invert_to(x0, level):
+    """Deterministic DDIM inversion of a clean motion to the state that enters timestep `level`.
+    The clean motion is taken as the level-0 state (alphas_cumprod[0] is close to 1)."""
+    x=x0
+    for k in range(level):
+        x=diff.ddim_reverse_sample(model,x,torch.tensor([k],device=dev),clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
+    return x
+print('alphas_cumprod',[round(float(v),4) for v in diff.alphas_cumprod],flush=True)
 @torch.no_grad()
 def sample(mode):
     z=noise.clone()
     for n in range(8):
         t=7-n
-        if mode=='guided':
-            sub=F/f'step_{n+1:02d}_t{t}';sub.mkdir(exist_ok=True)
-            a=to_action(decode(z));np.save(sub/'x_t.npy',a)
-            j,dist=render(a,sub/'current.mp4')
-            np.save(sub/'fk_joints.npy',j);np.save(sub/'finger_to_object_m.npy',dist)
-            (sub/'prompt.txt').write_text(prompt_at(n))
-            (sub/'ready').touch()
-            while not (sub/'reviewed').exists():
-                if (sub/'preview_request').exists():
-                    (sub/'preview_request').unlink()
-                    cand=read_edit(sub, a)
-                    _,dd=render(cand,sub/'candidate.mp4')
-                    np.save(sub/'candidate_dist.npy',dd)
-                    np.save(sub/'candidate_fk_joints.npy',_)
-                    (sub/'preview_done').touch()
-                time.sleep(.2)
-            b=read_edit(sub, a)
-            assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
-            c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));np.save(sub/'x_guided.npy',c)
-            restored_path = sub / 'x_prime.restored.npy'
-            np.save(restored_path, b)
-            restored_path.replace(sub / 'x_prime.npy')
-            zz=reencode(z,a,c)
-            actual=to_action(decode(zz))
-            rr=Rotation.from_rotvec(actual['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(c['pose_axis_angle'].reshape(-1,3))
-            assert np.max(rr.magnitude())<.001
-            if np.array_equal(a,b):assert torch.equal(z,zz)
-            z=zz
         tick=torch.tensor([t],device=dev)
+        if mode=='guided' and EDIT_SPACE=='x0':
+            out=diff.ddim_sample(model,z,tick,clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)
+            pred=out['pred_xstart']
+            pred2,unchanged=edit_state(n,t,pred)
+            if unchanged:
+                z=out['sample']
+            elif EPS_MODE=='invert':
+                z=invert_to(pred2,t-1) if t>0 else pred2
+            else:
+                ab=float(diff.alphas_cumprod[t]);abp=float(diff.alphas_cumprod_prev[t])
+                eps=(z-ab**.5*(pred if KEEP_EPS else pred2))/(1-ab)**.5
+                z=abp**.5*pred2+(1-abp)**.5*eps
+            continue
+        if mode=='guided':
+            z,_=edit_state(n,t,z)
         z=diff.ddim_sample(model,z,tick,clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
     return to_action(decode(z))
 control=sample('baseline')

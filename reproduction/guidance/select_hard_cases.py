@@ -1,5 +1,7 @@
 """Run from the repo root with the environment of hoi_env.sh:  python reproduction/guidance/select_hard_cases.py
-Writes hardness_115.json, cases_10_selection.json and cases.json (previous list kept as cases_3.json).
+Writes hardness_115.json, cases_10_selection.json and cases_10.json (use it with HOI_CASES=cases_10.json).
+Note: this ranks the RELEASED results; on freshly computed baselines most of these cases are not hard
+(see RUN_NOTES_2026-12-20.md), so prefer screen_own_baselines.py.
 
 Rank the 115 GRAB test cases by how badly the released HOIDiNi result breaks hand-object contact.
 hardness = mean, over generated frames where the model's own contact plan says a hand touches the object
@@ -44,7 +46,6 @@ for r in rows:
         sel.append(r); seen.add(r["object"])
     if len(sel) == 10: break
 D = "reproduction/grab_denoising/"
-if not os.path.exists(D + "cases_3.json"): shutil.copy(D + "cases.json", D + "cases_3.json")
-json.dump([r["path"] for r in sel], open(D + "cases.json", "w"), indent=1)
+json.dump([r["path"] for r in sel], open(D + "cases_10.json", "w"), indent=1)
 json.dump(sel, open(D + "cases_10_selection.json", "w"), indent=1, ensure_ascii=False)
 print("selected:", [r["name"] for r in sel])
