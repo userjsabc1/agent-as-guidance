@@ -34,7 +34,7 @@ def prompt_at(n):
         object_translation_key='object_xyz', object_rotation_key='object_axis_angle',
         joint_layout='索引 0–21 身体，22–36 左手，37–51 右手',
         fk_joints_path='fk_joints.npy', scene_path='../scene.npz',
-        scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面',
+        scene_schema='object_vertices/object_faces 为物体局部三角网格；table_vertices/table_faces 为场景坐标中的桌面；body_faces 为 SMPL-X 三角面' + os.environ.get('HOI_SCENE_NOTE', ''),
     )
     return template.format(**fields)
 (F/'prompt_template.md').write_text(template)

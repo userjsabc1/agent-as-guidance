@@ -31,6 +31,10 @@ HERE = Path(__file__).resolve().parent
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=25", "-o", "ControlMaster=auto",
        "-o", "ControlPersist=600", "-o", "ControlPath=~/.ssh/cm-%C"]
 FIXED = ("root_xyz", "object_xyz", "object_axis_angle")
+# appended to the prompt's scene description when --body-models is given: where the agent finds the body model
+BODY_MODEL_NOTE = ("。../body_models/smplx/SMPLX_NEUTRAL.npz 是 SMPL-X neutral 人体模型，当前 Python 环境已安装 smplx 包，"
+                   "可用它由姿态做前向运动学得到人体顶点和关节（use_pca=False，flat_hand_mean=True）；"
+                   "fk_joints.npy 就是这样算出的，取身体 22 个关节和左右手各 15 个关节，并整体平移使首帧根关节与根部平移重合")
 
 
 def log(*a):
@@ -156,6 +160,8 @@ class Bridge:
             return True
         env = (f"CUDA_VISIBLE_DEVICES={a.gpu} CASE_NAME={a.case} HOI_GUIDANCE_TAG={a.tag} "
                f"HOI_ALPHA={a.alpha} HOI_BLENDER={shlex.quote(str(HERE / 'blender_headless.sh'))}")
+        if a.body_models:
+            env += " HOI_SCENE_NOTE=" + shlex.quote(BODY_MODEL_NOTE)
         cache = f"reproduction/grab_denoising/{a.case}/{a.dno_tag}"
         r.sh(f"mkdir -p {self.rdir} logs && rm -rf {self.rdir}/step_* && "
              f"for f in phase1.pt dno.pt; do [ -f {self.rdir}/$f ] || cp {cache}/$f {self.rdir}/$f 2>/dev/null || true; done && "
@@ -242,6 +248,8 @@ class Bridge:
         step.mkdir(parents=True, exist_ok=True)
         self.r.rsync(f"{rstep}/", str(step) + "/", pull=True)
         self.r.rsync(f"{self.rdir}/scene.npz", str(self.ldir / "scene.npz"), pull=True)
+        if self.a.body_models and not (self.ldir / "body_models").exists():
+            os.symlink(Path(self.a.body_models).expanduser().resolve(), self.ldir / "body_models")
         prompt = (step / "prompt.txt").read_text(encoding="utf-8")
         # the sampler wrote its own interpreter path; the agent works on this machine
         remote_py = self.r.sh("source reproduction/guidance/hoi_env.sh && echo $HOIPY").strip()
@@ -304,6 +312,8 @@ def main():
     ap.add_argument("--dno-tag", default="guidance_dno", help="tag whose phase1.pt/dno.pt are reused")
     ap.add_argument("--local-root", default="~/ein_kerem_runs")
     ap.add_argument("--agent-python", default=str(Path("~/ein_kerem_runs/agent_env/bin/python").expanduser()))
+    ap.add_argument("--body-models", default=None,
+                    help="local directory holding smplx/SMPLX_NEUTRAL.npz; linked next to scene.npz and described in the prompt")
     ap.add_argument("--model", default="gpt-6.3-astra")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--step-timeout", type=int, default=2400)
