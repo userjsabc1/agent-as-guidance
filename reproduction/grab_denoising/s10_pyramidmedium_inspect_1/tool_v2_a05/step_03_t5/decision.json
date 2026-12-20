@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已将本轮调整后的完整动作保存为 `x_prime.npy`。\n\n- **第 1–15 帧**：完整保留给定的起始动作。\n- **第 16–45 帧**：调整右臂和头颈姿态，使人物更主动地接近并注视金字塔。\n- **第 46–65 帧**：重点改善抬起物体时的手臂跟随，第 46–55 帧右手与物体的距离从 32.7 cm 缩小至 21.4 cm。\n- **第 66–115 帧**：加强持续端详时的手物协调，末段间距从 23.4 cm 缩小至 11.2 cm。\n\n回看后，右手跟随和低头观察的意图更加明确，中段仍存在手物分离，留待后续去噪继续收拢。\n\n已验证人体根部、物体轨迹、数据形状及 dtype 均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 98
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 60.4,
+    "usage": {
+      "input_tokens": 220765,
+      "cached_input_tokens": 149549,
+      "cache_write_input_tokens": 14380,
+      "output_tokens": 1491,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      115
+    ],
+    "cap_deg": 80.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 341.07,
+    "frames_changed": 98
+  }
+}

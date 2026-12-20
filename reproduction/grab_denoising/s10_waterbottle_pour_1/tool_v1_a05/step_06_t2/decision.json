@@ -1,0 +1,41 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is pouring a waterbottle.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整的 115 帧保存在 `x_prime.npy`。\n\n**主要修改**（帧号从 0 开始）\n- **0–24 帧**：稳定瓶子初始位置，协调右手接近与抓取。\n- **24–44 帧**：根据右手掌的三维姿态重建瓶子轨迹，减少脱手漂移。\n- **44–84 帧**：加强翻腕，瓶身最大倾角约 112°，形成明确的倾倒、保持和回正过程。\n- **84–114 帧**：保持手持关系，平滑收臂动作。\n\n**回看结果**：新版中瓶子明显跟随右手运动，倾倒意图更清晰，原先瓶子悬空漂移的问题明显改善。开场双臂展开的姿态仍有保留，手指接触也未做逐顶点精修。\n\n已从磁盘读回验证，字段、形状、dtype 均与输入一致，所有数值有限。新版预览为 `candidate.mp4`。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "object_xyz",
+      "object_axis_angle",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.5277,
+      "object_rot_max_rad": 3.3973,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 69.6,
+    "usage": {
+      "input_tokens": 274393,
+      "cached_input_tokens": 195253,
+      "cache_write_input_tokens": 17932,
+      "output_tokens": 2831,
+      "reasoning_output_tokens": 22,
+      "commands": 6
+    }
+  }
+}

@@ -63,6 +63,13 @@ def run_pyramid(step: Path, args):
     return out
 
 
+def change_deg(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Geodesic angle, in degrees, between corresponding joint rotations of two motions: [frames, joints]."""
+    from scipy.spatial.transform import Rotation as R
+    ra, rb = R.from_rotvec(a["pose_axis_angle"].reshape(-1, 3)), R.from_rotvec(b["pose_axis_angle"].reshape(-1, 3))
+    return np.degrees((ra.inv() * rb).magnitude()).reshape(len(a), -1)
+
+
 def gaps(step: Path, joints: np.ndarray, state: np.ndarray):
     """Per frame, distance in cm from the nearest finger joint of each hand to the object surface."""
     from scipy.spatial import cKDTree
@@ -114,7 +121,7 @@ def main():
         for lo in range(15, len(x), 10):
             hi = min(lo + 10, len(x))
             print(f"{lo + 1:3d}-{hi:3d} | {np.median(g0[lo:hi, 0]):6.1f} -> {np.median(g1[lo:hi, 0]):6.1f} | {np.median(g0[lo:hi, 1]):6.1f} -> {np.median(g1[lo:hi, 1]):6.1f}")
-        d = np.degrees(np.linalg.norm((xp["pose_axis_angle"] - x["pose_axis_angle"]).reshape(len(x), 52, 3), axis=-1))
+        d = change_deg(x, xp)
         print(f"largest joint rotation change: {d.max():.1f} deg; frames changed: {int((d.max(1) > 1e-4).sum())}")
         return
 
@@ -134,7 +141,7 @@ def main():
     (step / "reviewed").unlink(missing_ok=True)       # the editor decides when the step is finished, not the tool
     (step / "preview_request").unlink(missing_ok=True)
     xp = np.load(step / "x_prime.npy", allow_pickle=False)
-    d = np.degrees(np.linalg.norm((xp["pose_axis_angle"] - x["pose_axis_angle"]).reshape(len(x), 52, 3), axis=-1))
+    d = change_deg(x, xp)
     rec = {"action": a.op, "hand": a.hand if a.op in ("reach", "grip", "anchor", "aim", "reachlook") else None,
            "frames_1based": [start, end] if a.op != "keep" else None, "cap_deg": a.cap if a.op != "keep" else None,
            "joints": a.joints if a.op == "smooth" else None, "note": a.note,

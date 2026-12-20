@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整结果保存为 `x_prime.npy`，预览为 `candidate.mp4`。\n\n**动作调整**\n- 第 1–33 帧：人物逐渐俯身，将注意力集中到金字塔上。\n- 第 34–82 帧：安排两次不同角度的侧倾观察，并加入短暂停顿。\n- 第 83–115 帧：缓慢回正身体，保持头部朝向物体。\n- 全段固定金字塔在桌面上，消除原动作中双手未接触、物体却自行升起的问题。\n\n**回看与验证**\n- 中段物体漂浮现象已消失，换角度观察的动作更加明确。预览开头仍可见双臂平举的过渡。\n- 已从磁盘重新读取 `x_prime.npy`，确认共 115 帧，字段、形状及 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.5598,
+      "object_xyz_max_m": 0.1677,
+      "object_rot_max_rad": 2.265,
+      "root_orient_max_rad": 1.0542
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 68.5,
+    "usage": {
+      "input_tokens": 235597,
+      "cached_input_tokens": 162626,
+      "cache_write_input_tokens": 16135,
+      "output_tokens": 2533,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  }
+}

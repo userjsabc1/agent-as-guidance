@@ -1,0 +1,42 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整结果保存在 `x_prime.npy`。\n\n- **第 1–15 帧**：保留原始条件帧。\n- **第 16–34 帧**：稳定站姿，协调右肩、肘、腕伸向金字塔。\n- **第 35–54 帧**：右手带动物体抬升，头部跟随观察。\n- **第 55–83 帧**：增加翻转与短暂停顿，表现仔细察看不同侧面的意图。\n- **第 84–115 帧**：逐渐放回桌面，随后开始松手。\n\n**回看与验证：**预览中手与物体已同步抬升和放回。第 56–65 帧右手最近指关节至物体表面的距离由 48.3 cm 降至约 0.2 cm。精细指尖接触和躯干自然度仍有改善空间。\n\n已从磁盘读回确认全部 115 帧、字段和 dtype 与输入一致，所有数值均有限。预览保存在 `candidate.mp4`。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.4833,
+      "object_xyz_max_m": 0.1932,
+      "object_rot_max_rad": 2.2606,
+      "root_orient_max_rad": 0.6034
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 65.7,
+    "usage": {
+      "input_tokens": 266112,
+      "cached_input_tokens": 187038,
+      "cache_write_input_tokens": 17866,
+      "output_tokens": 3266,
+      "reasoning_output_tokens": 14,
+      "commands": 6
+    }
+  }
+}

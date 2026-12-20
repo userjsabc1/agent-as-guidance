@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 8/8 步调整，完整的 115 帧动作已保存至 `x_prime.npy`。\n\n- **第 1–47 帧**：保留原有起始姿态、伸手和抓取节奏。\n- **第 48–65 帧**：微调右臂和头颈，使举起金字塔、近距离端详的动作更自然。\n- **第 66–99 帧**：加强右手对物体的跟随，减少观察过程中手物分离，并逐渐过渡到松手。\n- **第 100–115 帧**：保留原有收手动作。\n\n回看候选预览后，举起和低头观察的意图更加明确。第 56–65 帧的右手最近间距由 1.4 厘米降至 0.3 厘米，第 86–95 帧由 2.7 厘米降至 0.7 厘米。\n\n最大关节旋转调整约为 5.3°，人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 50
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 47.2,
+    "usage": {
+      "input_tokens": 119865,
+      "cached_input_tokens": 74932,
+      "cache_write_input_tokens": 14329,
+      "output_tokens": 1154,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      48,
+      99
+    ],
+    "cap_deg": 11.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 5.33,
+    "frames_changed": 50
+  }
+}

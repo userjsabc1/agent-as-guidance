@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_05_t3",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整结果保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 1–29 帧**：调整左肩、肘和手腕的运动，使左手逐渐靠近桌边的笛子。\n- **第 30–46 帧**：建立握持关系，先稳定抓取，再将笛子抬离桌面。\n- **第 47–78 帧**：协调身体转向与手臂伸展，让笛子随左手递出。\n- **第 79–115 帧**：减速并保持递交姿势，消除原片中笛子突然飞回桌面的问题。\n\n回看预览后，抓取、抬起和递出的动作意图更清晰，末段保留了等待对方接取的停顿。手指接触仍有进一步精修空间。\n\n已从磁盘重新读取并验证 `x_prime.npy`：共 115 帧，字段、形状及 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.4888,
+      "object_xyz_max_m": 1.4424,
+      "object_rot_max_rad": 3.1238,
+      "root_orient_max_rad": 0.5583
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 70.6,
+    "usage": {
+      "input_tokens": 175783,
+      "cached_input_tokens": 117602,
+      "cache_write_input_tokens": 18833,
+      "output_tokens": 3298,
+      "reasoning_output_tokens": 13,
+      "commands": 5
+    }
+  }
+}

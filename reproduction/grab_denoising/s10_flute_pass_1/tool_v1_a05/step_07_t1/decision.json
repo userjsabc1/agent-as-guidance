@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_07_t1",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整结果保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n**主要修改**\n- 第 1–34 帧：调整伸手取笛的节奏，让长笛在握取前稳定停在桌面。\n- 第 35–85 帧：根据左手握点重建长笛轨迹，使其随手抬起、转身并递出。\n- 第 86–115 帧：放慢伸臂末段，保持递出的姿态，消除长笛突然飞回桌边的问题。\n\n**回看与验证**\n\n完整回看了 115 帧预览。递送动作更加连贯，第 56–65 帧左手最近指关节到笛身的距离由 19.5 厘米降至约 0.1 厘米，末段保持在约 0.7 厘米。\n\n已从磁盘重新读取 `x_prime.npy`，确认形状、字段和 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.2449,
+      "object_xyz_max_m": 1.2692,
+      "object_rot_max_rad": 3.332,
+      "root_orient_max_rad": 0.4956
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 71.1,
+    "usage": {
+      "input_tokens": 273770,
+      "cached_input_tokens": 194105,
+      "cache_write_input_tokens": 18457,
+      "output_tokens": 2738,
+      "reasoning_output_tokens": 9,
+      "commands": 6
+    }
+  }
+}

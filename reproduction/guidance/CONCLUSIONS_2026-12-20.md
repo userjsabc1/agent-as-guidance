@@ -36,16 +36,36 @@
 
 第二节的标准答案实验在 10 个样本上重复（`run_oracle_10cases.sh`，自定义指标）：改 x_t 时 10 个样本全部变差（均值 0.52→2.38 cm），改 x̂0 时没有样本变差（0.47 cm）。
 
-### 0.5 正在做
+### 0.5 Agent 实时选操作：两版 prompt 的对比（原 3 个样本，改 x_t，α=0.5，gpt-6.3-astra low）
 
-- `hoi_edit.py`：把三个脚本的操作统一成一个命令（reach / grip / anchor / aim / gaze / reachlook / smooth / keep / inspect / check），让 Agent 每一步选操作和参数。
-- `prompts/tools_v1.md`：原 PROMPT.md 加一段工具说明。`prompts/tools_v2.md`：另外说明早期步状态粗糙、物体和根部在这一阶段已确定，并提供前面各步的操作记录（`previous_steps.json`）。
-- 首次运行（flute_pass_1，tools_v2，改 x_t，α=0.5）：每步输入 12–18 万 token、47–76 秒；自由改写时约 29 万、80 秒。Agent 每步都使用了现成操作，没有改动固定量。3 个样本的官方指标尚未出。
-- 115 个基线的官方评测在运行，用于按动作识别失败选样。
+`hoi_edit.py` 把三个脚本的操作统一成一个命令（reach / grip / anchor / aim / gaze / reachlook / smooth / keep / inspect / check），Agent 每一步选操作和参数，也可以自己写脚本。`prompts/tools_v1.md` 是原 PROMPT.md 加一段工具说明；`prompts/tools_v2.md` 另外说明早期步状态粗糙、物体和根部在这一阶段已确定，并提供前面各步的操作记录。
 
-对象：HOIDiNi / GRAB，8 步 DDIM，两阶段 DNO。Agent 为 gpt-6.3-astra（推理档 low）。除两次锤子样本的真实运行外，下面的实验都用脚本编辑器完成，没有调用 Agent。脚本在 `experiments_2026-12-20/`。
+| 设置 | FID | AVE | IRA | 穿透 mm | 悬浮 mm | 穿透帧占比 | waterbottle 识别排名 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 无引导 | 0.7750 | 0.1696 | 66.7% | 5.17 | 47.23 | 47.8% | 18 |
+| 回放已记录的决定 | 0.7583 | 0.1641 | 66.7% | 6.13 | 41.78 | 52.2% | 15 |
+| tools_v1 | 0.5654 | 0.1678 | 66.7% | 5.13 | 123.01 | 2.2% | 21 |
+| tools_v2 | 0.7485 | 0.1598 | 66.7% | 5.72 | 51.96 | 17.8% | 14 |
 
-前提：Agent 必须在每一步都参与引导。
+- **tools_v1 的结果是坏的。** 24 步里 Agent 一步都没有用现成操作，每一步都改了物体轨迹和根部（被桥写回）。悬浮 123 mm、穿透帧 2.2% 说明手基本离开了物体。
+- **tools_v2**：24 步里 18 步用了现成操作（reachlook 12、anchor 4、reach 2），其余 6 步自己写脚本但只改了手臂、脊柱、头颈；没有一步改物体或根部。它选的角度上限前几步为 46–90°，后几步降到 11–32°。相对无引导，穿透帧从 47.8% 降到 17.8%，悬浮基本持平，waterbottle 的识别排名 18→14。
+- **3 个样本上的 FID 不可信**：交互坏掉的 tools_v1 得到了最低的 FID。这里应看悬浮、穿透和每个样本的识别排名。
+- 花费：tools_v1 18.68 美元，tools_v2 15.32 美元（官网标准价），每步约 0.6–0.8 美元。逐步记录在 `agent_steps_tool_v1_a05.json`、`agent_steps_tool_v2_a05.json`，各样本目录下有每步的 `decision.json` 和第 1 步的 prompt。
+- `hoi_edit.py` 每次操作后报告的"最大关节转动"在这两次运行里用的是轴角向量之差的模，个别步出现了 338°、341° 这样的假值；已改为测地角。
+
+### 0.6 全部 115 个测试样本的基线（官方指标）
+
+`metrics_official_guidance_base115.json`：FID 0.161（论文 0.159），AVE 0.142，IRA 58.8%（论文 62.3%），穿透 6.52 mm（论文 6.8），悬浮 19.1 mm（论文 2.3；本机每阶段 DNO 为 200 步）。环境和评测与论文基本对得上。
+
+114 个样本里 47 个动作识别不是第 1 名。pass 类 45 个里错 6 个；use 9 个里错 8 个，peel 3/3，eat 2/2，cook 2/2，squeeze 2/2，pour 2/4。官方的动作识别输入是人体关节的运动，正是引导修改的部分。
+
+`cases_10_ira.json`：从识别失败的样本里按排名取 10 个，物体和动作各不重复（knife_chop_1、piggybank_use_1、torusmedium_inspect_1、stamp_stamp_1、banana_peel_1、waterbottle_pour_1、hand_shake_1、toothpaste_squeeze_2、eyeglasses_wear_1、lightbulb_pass_1）。运行时用 `HOI_CASES=cases_115.json` 和 `guidance_base115` 的缓存，以沿用被评测的那一份基线。
+
+### 0.7 下一步
+
+1. tools_v2 在 `cases_10_ira.json` 上运行，先跑识别排名最差的 3 个，看排名是否前移。
+2. 用 Agent 记录的决定回放做消融（α、介入的步、x_t 还是 x̂0），不再调用 Agent。
+3. 重复一次以估计波动。
 
 ## 一、要更正的两点
 
