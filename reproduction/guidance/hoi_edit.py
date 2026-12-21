@@ -15,6 +15,7 @@ and writes the whole edited motion to x_prime.npy, so the last operation run is 
     hoi_edit.py smooth    --joints 16,17,18,19,20,21 --start 16 --end 115 --cap 12
     hoi_edit.py keep                                                  # hand x_t back unchanged
     hoi_edit.py check                                                 # before/after numbers once a preview exists
+    hoi_edit.py inspect --lookahead                                   # same table for lookahead.npy, when the step has one
 
 --cap is the largest rotation, in degrees, the operation may apply to a joint in a frame.
 """
@@ -95,20 +96,26 @@ def main():
     ap.add_argument("--joints", default="16,17,18,19,20,21")
     ap.add_argument("--note", default="")
     ap.add_argument("--dir", default=".")
+    ap.add_argument("--lookahead", action="store_true", help="inspect: report on lookahead.npy instead of x_t.npy")
     a = ap.parse_args()
     step = Path(a.dir).resolve()
     x = np.load(step / "x_t.npy", allow_pickle=False)
     start, end = max(a.start, 16), min(a.end, len(x))
 
     if a.op == "inspect":
-        j = np.load(step / "fk_joints.npy")
+        if a.lookahead:
+            if not (step / "lookahead_fk_joints.npy").exists():
+                raise SystemExit("this step has no lookahead files")
+            print("numbers for lookahead.npy (the motion the remaining steps produce from x_t.npy):")
+        j = np.load(step / ("lookahead_fk_joints.npy" if a.lookahead else "fk_joints.npy"))
         g = gaps(step, j, x)
         travel = np.linalg.norm(np.diff(x["object_xyz"], axis=0), axis=1) * 100
         print("frames(1-based) | nearest finger joint to object surface, cm (left / right) | object travel in the block, cm")
         for lo in range(15, len(x), 10):
             hi = min(lo + 10, len(x))
             print(f"{lo + 1:3d}-{hi:3d} | {np.median(g[lo:hi, 0]):6.1f} / {np.median(g[lo:hi, 1]):6.1f} | {travel[lo:hi - 1].sum():6.1f}")
-        print(run_pyramid(step, ["stats"]).strip())
+        if not a.lookahead:
+            print(run_pyramid(step, ["stats"]).strip())
         return
 
     if a.op == "check":
@@ -123,6 +130,17 @@ def main():
             print(f"{lo + 1:3d}-{hi:3d} | {np.median(g0[lo:hi, 0]):6.1f} -> {np.median(g1[lo:hi, 0]):6.1f} | {np.median(g0[lo:hi, 1]):6.1f} -> {np.median(g1[lo:hi, 1]):6.1f}")
         d = change_deg(x, xp)
         print(f"largest joint rotation change: {d.max():.1f} deg; frames changed: {int((d.max(1) > 1e-4).sum())}")
+        if (step / "candidate_lookahead_fk_joints.npy").exists() and (step / "lookahead_fk_joints.npy").exists():
+            l0, l1 = np.load(step / "lookahead.npy"), np.load(step / "candidate_lookahead.npy")
+            h0, h1 = gaps(step, np.load(step / "lookahead_fk_joints.npy"), l0), gaps(step, np.load(step / "candidate_lookahead_fk_joints.npy"), l1)
+            print("after the remaining steps (lookahead.mp4 -> candidate_lookahead.mp4):")
+            print("frames | left hand without -> with this edit, cm | right hand without -> with this edit, cm")
+            for lo in range(15, len(x), 10):
+                hi = min(lo + 10, len(x))
+                print(f"{lo + 1:3d}-{hi:3d} | {np.median(h0[lo:hi, 0]):6.1f} -> {np.median(h1[lo:hi, 0]):6.1f} | {np.median(h0[lo:hi, 1]):6.1f} -> {np.median(h1[lo:hi, 1]):6.1f}")
+            dl = change_deg(l0, l1)
+            body = [q for q in range(1, 22)]
+            print(f"joint rotation change that survives to the end: body joints mean {dl[15:, body].mean():.1f} deg, largest {dl[15:].max():.1f} deg")
         return
 
     for f in ("x_prime.npy", "reviewed", "preview_request"):

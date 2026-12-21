@@ -137,6 +137,21 @@ def edit_state(n, t, zcur):
     j,dist=render(a,sub/'current.mp4')
     np.save(sub/'fk_joints.npy',j);np.save(sub/'finger_to_object_m.npy',dist)
     (sub/'prompt.txt').write_text(prompt_at(n))
+    look=LOOKAHEAD and EDIT_SPACE=='xt'
+    memo={}
+    def forward_state(b):
+        """State handed to the next denoising step for the editor's motion b: blend, re-encode, optional contact stage."""
+        key=b.tobytes()
+        if key not in memo:
+            c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));zz=reencode(zcur,a,c)
+            if EDIT_SPACE=='xt' and (n+1) in REFINE and not np.array_equal(a,b):zz=refine(zz,n)
+            memo.clear();memo[key]=(c,zz)
+        return memo[key]
+    def show_outcome(z,stem):
+        """What the remaining deterministic steps make of state z, as preview and arrays."""
+        la=to_action(decode(chain(z,n)));jj,_=render(la,sub/(stem+'.mp4'))
+        np.save(sub/(stem+'.npy'),la);np.save(sub/(stem+'_fk_joints.npy'),jj)
+    if look:show_outcome(zcur,'lookahead')
     (sub/'ready').touch()
     while not (sub/'reviewed').exists():
         if (sub/'preview_request').exists():
@@ -145,18 +160,19 @@ def edit_state(n, t, zcur):
             _,dd=render(cand,sub/'candidate.mp4')
             np.save(sub/'candidate_dist.npy',dd)
             np.save(sub/'candidate_fk_joints.npy',_)
+            if look:show_outcome(forward_state(cand)[1],'candidate_lookahead')
             (sub/'preview_done').touch()
         time.sleep(.2)
     b=read_edit(sub, a)
     assert np.array_equal(b['pose_axis_angle'][:,0],a['pose_axis_angle'][:,0]) and all(np.isfinite(b[k]).all() for k in b.dtype.names)
-    c=so3_mix(a,b,float(os.environ.get('HOI_ALPHA','0.2')));np.save(sub/'x_guided.npy',c)
+    c,zz=forward_state(b);np.save(sub/'x_guided.npy',c)
     restored_path = sub / 'x_prime.restored.npy'
     np.save(restored_path, b)
     restored_path.replace(sub / 'x_prime.npy')
-    zz=reencode(zcur,a,c)
-    actual=to_action(decode(zz))
-    rr=Rotation.from_rotvec(actual['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(c['pose_axis_angle'].reshape(-1,3))
-    assert np.max(rr.magnitude())<.001
+    if not (EDIT_SPACE=='xt' and (n+1) in REFINE):   # the contact stage moves joints on purpose
+        actual=to_action(decode(zz))
+        rr=Rotation.from_rotvec(actual['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(c['pose_axis_angle'].reshape(-1,3))
+        assert np.max(rr.magnitude())<.001
     if np.array_equal(a,b):assert torch.equal(zcur,zz)
     return zz, np.array_equal(a,b)
 
@@ -167,6 +183,10 @@ def edit_state(n, t, zcur):
 #   HOI_EPS=invert rebuilds the next state by DDIM inversion of the edited prediction, so the remaining
 #   deterministic steps reconstruct the edit instead of drifting back to the unedited solution.
 EDIT_SPACE=os.environ.get('HOI_EDIT_SPACE','xt')
+# HOI_LOOKAHEAD=1: next to current.mp4 the editor also gets lookahead.mp4 / lookahead.npy / lookahead_fk_joints.npy,
+#   the motion the remaining steps produce from the current state, and with every preview the same for its
+#   candidate (candidate_lookahead.*), computed exactly as the accepted edit will be carried forward.
+LOOKAHEAD=os.environ.get('HOI_LOOKAHEAD')=='1'
 EPS_MODE=os.environ.get('HOI_EPS','rederive')
 KEEP_EPS=EPS_MODE=='keep'
 def invert_to(x0, level):
@@ -181,31 +201,70 @@ def invert_to(x0, level):
 #   with the contact, penetration, jitter and table losses of the body-stage noise optimisation, evaluated on
 #   the motion the remaining deterministic steps produce. HOI_REFINE_KEEP (default 1.0) weights a term that
 #   keeps the joint rotations of that motion close to what the edited state would give without re-optimisation.
+#   HOI_REFINE_JOINTS (default all): restrict the re-optimisation to the rows of these joints in the noisy state
+#   x_t (e.g. 18-51 for elbows, wrists and fingers), so the contact stage of each step does not touch the joints
+#   that carry the edit; use HOI_REFINE_KEEP=0 with it.
 REFINE=set(int(s) for s in os.environ.get('HOI_REFINE_STEPS','').split(',') if s)
+REFINE_JOINTS=[]
 REFINE_ITERS=int(os.environ.get('HOI_REFINE_ITERS','30'));REFINE_LR=float(os.environ.get('HOI_REFINE_LR','0.02'));REFINE_KEEP=float(os.environ.get('HOI_REFINE_KEEP','1.0'))
+# HOI_STAGE2_ITERS (default 0 = off): a separate contact stage after the guided chain. The guided motion is kept
+#   and only the rotations of HOI_STAGE2_JOINTS (default elbows, wrists and fingers: 18-51) are optimised with the
+#   body-stage contact, penetration, jitter and table losses, directly on the final motion (no denoising steps).
+#   The motion before this stage is saved as final_stage1.npy / guided_stage1_sd.pt.
+STAGE2_ITERS=int(os.environ.get('HOI_STAGE2_ITERS','0'));STAGE2_LR=float(os.environ.get('HOI_STAGE2_LR','0.01'))
+def joint_list(spec):
+    out=[]
+    for part in spec.split(','):
+        lo,_,hi=part.partition('-');out+=list(range(int(lo),int(hi or lo)+1))
+    return out
+STAGE2_JOINTS=joint_list(os.environ.get('HOI_STAGE2_JOINTS','18-51'))
+if os.environ.get('HOI_REFINE_JOINTS'):REFINE_JOINTS=joint_list(os.environ['HOI_REFINE_JOINTS'])
 refine_log=[]
-if REFINE:
+if REFINE or STAGE2_ITERS:
     crit=flow.get_dno_cond('phase2');crit.reset();crit.set_global_prefix_lst([y['prefix']])
     crit.set_current_seq([ci.smpldata_to_contact_pairs(first)[0].cut(context_frames,115)])
 def chain(z,n0):
     for n in range(n0,8):
         z=diff.ddim_sample(model,z,torch.tensor([7-n],device=dev),clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
     return z
+def contact_stage(x):
+    """Optimise the chosen joints of the final motion x (normalised features of the 100 generated frames)."""
+    rows=torch.as_tensor(poseids[STAGE2_JOINTS].reshape(-1),device=dev)
+    d=torch.zeros((len(rows),x.shape[-1]),device=dev,requires_grad=True);opt=torch.optim.Adam([d],lr=STAGE2_LR);rec={'stage2_joints':STAGE2_JOINTS}
+    def apply(d):
+        xx=x.clone();xx[0,rows,0,:]=x[0,rows,0,:]+d;return xx
+    for it in range(STAGE2_ITERS):
+        with torch.enable_grad():
+            lc,parts=crit(apply(d));loss=lc.sum()
+            opt.zero_grad();loss.backward();opt.step()
+        if it in (0,STAGE2_ITERS-1):rec['first' if it==0 else 'last']=dict({k:float(q.sum()) for k,q in parts.items()},total=float(lc.sum()))
+    refine_log.append(rec);print('STAGE2',json.dumps(rec),flush=True)
+    return apply(d.detach())
 def refine(z_edit,n):
     """Re-optimise the edited state that enters step n (0-based) with the body-stage losses."""
     with torch.no_grad():ref=chain(z_edit,n)
     pose_rows=torch.as_tensor(poseids[1:].reshape(-1),device=dev)
-    v=z_edit.clone().requires_grad_(True);opt=torch.optim.Adam([v],lr=REFINE_LR);rec={'step':n+1}
+    rec={'step':n+1}
+    if REFINE_JOINTS:
+        # only the rows of the chosen joints in the noisy state are free; every other entry of x_t stays as edited
+        rows=torch.as_tensor(poseids[REFINE_JOINTS].reshape(-1),device=dev)
+        d=torch.zeros((len(rows),z_edit.shape[-1]),device=dev,requires_grad=True);params=[d]
+        def state():
+            zz=z_edit.clone();zz[0,rows,0,:]=z_edit[0,rows,0,:]+d;return zz
+    else:
+        v=z_edit.clone().requires_grad_(True);params=[v];state=lambda:v
+    opt=torch.optim.Adam(params,lr=REFINE_LR)
     for it in range(REFINE_ITERS):
         with torch.enable_grad():
-            x=chain(v,n);lc,parts=crit(x);lk=((x-ref)[0,pose_rows]**2).mean()
+            x=chain(state(),n);lc,parts=crit(x);lk=((x-ref)[0,pose_rows]**2).mean()
             loss=lc.sum()+REFINE_KEEP*lk
             opt.zero_grad();loss.backward();opt.step()
         if it in (0,REFINE_ITERS-1):
             rec['first' if it==0 else 'last']=dict({k:float(q.sum()) for k,q in parts.items()},total=float(lc.sum()),keep=float(lk))
-    rec['rel_state_change']=float((v.detach()-z_edit).norm()/z_edit.norm())
+    out=state().detach()
+    rec['rel_state_change']=float((out-z_edit).norm()/z_edit.norm())
     refine_log.append(rec);print('REFINE',json.dumps(rec),flush=True)
-    return v.detach()
+    return out
 print('alphas_cumprod',[round(float(v),4) for v in diff.alphas_cumprod],flush=True)
 @torch.no_grad()
 def sample(mode):
@@ -227,9 +286,9 @@ def sample(mode):
                 z=abp**.5*pred2+(1-abp)**.5*eps
             continue
         if mode=='guided':
-            z,same=edit_state(n,t,z)
-            if (n+1) in REFINE and not same:z=refine(z,n)
+            z,_=edit_state(n,t,z)
         z=diff.ddim_sample(model,z,tick,clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
+    sample.z=z
     sample.last=decode(z)
     return to_action(sample.last)
 def save_eval_state(path):
@@ -245,6 +304,15 @@ if os.environ.get('HOI_BASELINE_ONLY'):
     print('GUIDANCE COMPLETE',flush=True);sys.exit(0)
 np.save(F/'baseline_dist.npy',render(control,F/'baseline.mp4')[1])
 result=sample('guided')
+if STAGE2_ITERS:
+    np.save(F/'final_stage1.npy',result);save_eval_state(F/'guided_stage1_sd.pt')
+    with torch.no_grad():sample.last=decode(contact_stage(sample.z))
+    staged=to_action(sample.last)
+    moved=(Rotation.from_rotvec(result['pose_axis_angle'].reshape(-1,3)).inv()*Rotation.from_rotvec(staged['pose_axis_angle'].reshape(-1,3))).magnitude().reshape(115,52)
+    locked=[q for q in range(52) if q not in STAGE2_JOINTS]
+    assert moved[:,locked].max()<.001 and moved[:context_frames].max()<.001,(moved[:,locked].max(),moved[:context_frames].max())
+    print('STAGE2 max change deg %.1f mean %.2f'%(np.degrees(moved.max()),np.degrees(moved[context_frames:][:,STAGE2_JOINTS].mean())),flush=True)
+    result=staged
 if refine_log:(F/'refine_log.json').write_text(json.dumps(refine_log,indent=1))
 np.save(F/'final.npy',result);save_eval_state(F/'guided_sd.pt');np.save(F/'guided_dist.npy',render(result,F/'guided.mp4')[1])
 print('GUIDANCE COMPLETE',flush=True)

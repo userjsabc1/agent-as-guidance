@@ -196,6 +196,11 @@ class Bridge:
             env += f" HOI_CASES={a.cases}"
         if a.edit_space:
             env += f" HOI_EDIT_SPACE={a.edit_space}"
+        if a.lookahead:
+            env += " HOI_LOOKAHEAD=1"
+        if a.refine_steps:
+            env += (f" HOI_REFINE_STEPS={a.refine_steps} HOI_REFINE_ITERS={a.refine_iters} HOI_REFINE_KEEP={a.refine_keep}"
+                    + (f" HOI_REFINE_JOINTS={a.refine_joints}" if a.refine_joints else ""))
         if a.prompt_template:
             name = Path(a.prompt_template).name
             r.sh("mkdir -p reproduction/guidance/prompts")
@@ -241,6 +246,9 @@ class Bridge:
                         time.sleep(2)
                     for f in ("candidate.mp4", "candidate_dist.npy", "candidate_fk_joints.npy"):
                         self.r.rsync(f"{rstep}/{f}", str(step / f), pull=True)
+                    if self.a.lookahead:
+                        for f in ("candidate_lookahead.mp4", "candidate_lookahead.npy", "candidate_lookahead_fk_joints.npy"):
+                            self.r.rsync(f"{rstep}/{f}", str(step / f), pull=True)
                     (step / "preview_error.txt").unlink(missing_ok=True)
                     counter[0] += 1
                 except Exception as e:
@@ -307,6 +315,8 @@ class Bridge:
         local_prompt = local_prompt.replace("[[HOI_EDIT]]", f"{shlex.quote(self.a.agent_python)} {shlex.quote(str(HERE / 'hoi_edit.py'))}")
         (step / "prompt.local.txt").write_text(local_prompt, encoding="utf-8")
         (step / "previous_steps.json").write_text(json.dumps(self.history, ensure_ascii=False, indent=1), encoding="utf-8")
+        if (self.ldir / "plan.md").exists():   # the editor's own plan, carried from step to step
+            shutil.copy(self.ldir / "plan.md", step / "plan.md")
 
         stop, previews = threading.Event(), [0]
         th = threading.Thread(target=self.relay_previews, args=(step, rstep, stop, previews), daemon=True)
@@ -314,6 +324,8 @@ class Bridge:
         rec = self.run_agent(step, local_prompt)
         stop.set()
         th.join()
+        if (step / "plan.md").exists():
+            shutil.copy(step / "plan.md", self.ldir / "plan.md")
 
         info = sanitize(step, self.fk)[1] if (step / "x_prime.npy").exists() else {"fallback": "agent wrote no x_prime.npy", "reverted": []}
         if not (step / "x_prime.npy").exists():
@@ -372,6 +384,11 @@ def main():
     ap.add_argument("--agent-python", default=str(Path("~/ein_kerem_runs/agent_env/bin/python").expanduser()))
     ap.add_argument("--body-models", default=None,
                     help="local directory holding smplx/SMPLX_NEUTRAL.npz; linked next to scene.npz and described in the prompt")
+    ap.add_argument("--lookahead", action="store_true", help="give the editor the outcome of the remaining steps (HOI_LOOKAHEAD)")
+    ap.add_argument("--refine-steps", default="", help="steps after whose edit the sampler runs its contact stage on x_t (HOI_REFINE_STEPS)")
+    ap.add_argument("--refine-joints", default="", help="joints the contact stage may move, e.g. 18-51 (HOI_REFINE_JOINTS)")
+    ap.add_argument("--refine-iters", type=int, default=30)
+    ap.add_argument("--refine-keep", type=float, default=0.0)
     ap.add_argument("--cases", default=None, help="case list file name under grab_denoising (sets HOI_CASES)")
     ap.add_argument("--edit-space", default=None, choices=["xt", "x0"])
     ap.add_argument("--prompt-template", default=None, help="local prompt template; [[HOI_EDIT]] becomes the tool command")
