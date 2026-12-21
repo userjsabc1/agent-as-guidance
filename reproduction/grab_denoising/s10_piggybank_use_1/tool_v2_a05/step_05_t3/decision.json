@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a piggybank.",
+  "step": "step_05_t3",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮调整，完整动作已保存至 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 34–55 帧**：调整左臂和头部朝向，让人物更自然地接近并捧起存钱罐。\n- **第 56–85 帧**：加强左手对罐身的支撑，使举至脸前查看的动作更明确。\n- **第 86–103 帧**：改善放回桌面时的手部贴合，保留原有松手节奏。\n\n**回看结果**：第 56–65 帧左手与物体的距离从 3.3 厘米缩至 1.2 厘米，第 76–85 帧从 1.7 厘米缩至 0.7 厘米，捧持时的悬空感有所减轻。\n\n本轮共修改 68 帧，最大关节旋转改变量为 8.9°。前 15 帧、人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 68
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 65.2,
+    "usage": {
+      "input_tokens": 228386,
+      "cached_input_tokens": 156075,
+      "cache_write_input_tokens": 15475,
+      "output_tokens": 2029,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "left",
+    "frames_1based": [
+      34,
+      103
+    ],
+    "cap_deg": 12.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 8.93,
+    "frames_changed": 68
+  }
+}

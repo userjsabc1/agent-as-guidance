@@ -1,0 +1,92 @@
+{
+  "base": {
+    "n": 7,
+    "fid": 0.870772037210392,
+    "ave": 0.07370485205735479,
+    "ira_percent": 0.0,
+    "diversity": 0.9716547131538391,
+    "geometry": {
+      "mean_penetration_dist": -0.006548655793600418,
+      "mean_float_dist": 0.0029210955427784813,
+      "std_penetration_dist": 0.0011076509964325048,
+      "std_float_dist": 0.004636676754170635,
+      "penetration_frame_ratio": 0.7380952380952381,
+      "float_frame_ratio": 0.014285714285714285
+    },
+    "cases": {
+      "s10/banana_peel_1": {
+        "ave": 0.014159653335809708,
+        "rank": 18
+      },
+      "s10/hand_shake_1": {
+        "ave": 0.07885430753231049,
+        "rank": 11
+      },
+      "s10/knife_chop_1": {
+        "ave": 0.09816934168338776,
+        "rank": 24
+      },
+      "s10/piggybank_use_1": {
+        "ave": 0.16008515655994415,
+        "rank": 20
+      },
+      "s10/stamp_stamp_1": {
+        "ave": 0.046997975558042526,
+        "rank": 18
+      },
+      "s10/toothpaste_squeeze_2": {
+        "ave": 0.009939771145582199,
+        "rank": 10
+      },
+      "s10/torusmedium_inspect_1": {
+        "ave": 0.10772775858640671,
+        "rank": 18
+      }
+    }
+  },
+  "guided": {
+    "n": 7,
+    "fid": 0.8199341695216891,
+    "ave": 0.0795955171010324,
+    "ira_percent": 0.0,
+    "diversity": 0.948767900466919,
+    "geometry": {
+      "mean_penetration_dist": -0.008651541364513607,
+      "mean_float_dist": 0.03845623707284914,
+      "std_penetration_dist": 0.0052893659726628035,
+      "std_float_dist": 0.02806673408217276,
+      "penetration_frame_ratio": 0.36666666666666664,
+      "float_frame_ratio": 0.5190476190476191
+    },
+    "cases": {
+      "s10/banana_peel_1": {
+        "ave": 0.08709681034088135,
+        "rank": 6
+      },
+      "s10/hand_shake_1": {
+        "ave": 0.05968499928712845,
+        "rank": 11
+      },
+      "s10/knife_chop_1": {
+        "ave": 0.12940824031829834,
+        "rank": 18
+      },
+      "s10/piggybank_use_1": {
+        "ave": 0.16056254506111145,
+        "rank": 21
+      },
+      "s10/stamp_stamp_1": {
+        "ave": 0.028722167015075684,
+        "rank": 12
+      },
+      "s10/toothpaste_squeeze_2": {
+        "ave": 0.016113536432385445,
+        "rank": 8
+      },
+      "s10/torusmedium_inspect_1": {
+        "ave": 0.07558032125234604,
+        "rank": 5
+      }
+    }
+  }
+}

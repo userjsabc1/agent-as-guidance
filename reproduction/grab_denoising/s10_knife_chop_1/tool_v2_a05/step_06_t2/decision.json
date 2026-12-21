@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is choping a knife.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 **6/8 步（t=2）** 的动作优化，完整结果保存在 `x_prime.npy`。\n\n- **第 1–29 帧**：保留起始动作及接近刀具的过程。\n- **第 30–115 帧**：调整右肩和肘部姿态，稳定右手在刀具上的握点，减少抬刀、下切和收尾时的滑脱。\n\n**回看与测量结果**：右手与刀具的跟随性明显改善，第 76–85 帧的间距由 7.2 cm 降至 2.6 cm，第 96–105 帧由 13.0 cm 降至 1.9 cm。收尾仍有少量间隙，留待后续去噪进一步收敛。\n\n已验证前 15 帧、人体根部位置与朝向、刀具轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 84
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 56.3,
+    "usage": {
+      "input_tokens": 222027,
+      "cached_input_tokens": 150489,
+      "cache_write_input_tokens": 14702,
+      "output_tokens": 1474,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "right",
+    "frames_1based": [
+      30,
+      115
+    ],
+    "cap_deg": 29.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 15.8,
+    "frames_changed": 84
+  }
+}

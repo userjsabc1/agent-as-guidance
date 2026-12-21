@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium torus.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮调整，完整动作保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保留原始起始动作。\n- **第 16–35 帧**：调整右肩和肘部，使右手随圆环抬起，减少向前伸空的现象。\n- **第 36–115 帧**：保持右手贴近圆环，同时调整颈部和头部朝向，强化低头端详的动作意图。\n\n回看后，右手与圆环明显更加同步。第 56–65 帧右手最近指关节到物体表面的平均距离从 **42.1 厘米降至 0.2 厘米**。中后段手臂弯曲幅度仍较大，握姿还有改善空间。\n\n人体根部、物体轨迹及输入数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 69.7,
+    "usage": {
+      "input_tokens": 254233,
+      "cached_input_tokens": 176352,
+      "cache_write_input_tokens": 16673,
+      "output_tokens": 2555,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  }
+}

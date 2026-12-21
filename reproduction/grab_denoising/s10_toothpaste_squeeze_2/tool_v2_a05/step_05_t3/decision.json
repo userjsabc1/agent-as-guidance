@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is interacting with a toothpaste.",
+  "step": "step_05_t3",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮动作优化，完整结果保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：完整保留给定起始动作。\n- **第 16–115 帧**：协调调整右臂与头颈姿态，让人物更自然地注视、操作牙膏管。\n- **第 46–65 帧**：重点改善握持稳定性，其中第 56–65 帧右手指关节到物体表面的距离由 3.1 cm 降至 0.9 cm。\n- **第 86–95 帧**：改善手物跟随，间距由 2.3 cm 降至 1.2 cm。\n\n回看预览后，中段手物分离感有所减弱，人物操作牙膏的意图更加明确。手指包覆仍保留一定收敛空间，供后续去噪调整。\n\n已核验输出的字段、形状、dtype、人体根部及物体运动轨迹均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 98
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 54.6,
+    "usage": {
+      "input_tokens": 135935,
+      "cached_input_tokens": 86262,
+      "cache_write_input_tokens": 14697,
+      "output_tokens": 1468,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      115
+    ],
+    "cap_deg": 15.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 12.63,
+    "frames_changed": 98
+  }
+}

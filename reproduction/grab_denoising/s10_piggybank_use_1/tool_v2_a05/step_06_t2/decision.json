@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a piggybank.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮调整，完整的 115 帧动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 35–55 帧**：微调双肩和肘部，让双手更自然地接近并捧起存钱罐。\n- **第 56–85 帧**：加强左手支撑，减少举到脸前查看时的悬空感。\n- **第 86–103 帧**：改善双手放回存钱罐时的贴合，平滑过渡到松手动作。\n\n回看后，捧起、查看、放回的动作更加连贯。第 86–95 帧左手到罐面的距离由 1.8 厘米降至 1.1 厘米，右手由 1.1 厘米降至 0.9 厘米。\n\n本轮共修改 69 帧，最大关节旋转改变量为 5.3°。前 15 帧、人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 69
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 59.8,
+    "usage": {
+      "input_tokens": 124484,
+      "cached_input_tokens": 77718,
+      "cache_write_input_tokens": 16162,
+      "output_tokens": 1921,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  }
+}

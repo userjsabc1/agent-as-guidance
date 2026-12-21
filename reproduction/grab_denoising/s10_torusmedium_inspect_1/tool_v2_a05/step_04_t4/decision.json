@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium torus.",
+  "step": "step_04_t4",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮姿态调整，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保留给定起始动作。\n- **第 16–55 帧**：调整头部和右臂，让人物更明确地低头端详圆环。第 36–45 帧右手与物体的平均间隙从 21.1 厘米缩小至 9.0 厘米。\n- **第 56–115 帧**：加强右手对圆环的跟随，减少手臂偏离物体的幅度。\n\n回看后，前半段接近圆环和俯身观察的意图更加清楚。中段仍有抬手和手物分离现象，尚未形成稳定抓握。\n\n本轮共修改 98 帧，最大关节旋转改变量约 16°。人体根部、物体运动及原始数据格式保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 98
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 53.0,
+    "usage": {
+      "input_tokens": 137629,
+      "cached_input_tokens": 88207,
+      "cache_write_input_tokens": 14446,
+      "output_tokens": 1077,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      115
+    ],
+    "cap_deg": 42.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 16.02,
+    "frames_changed": 98
+  }
+}
