@@ -176,6 +176,36 @@ def invert_to(x0, level):
     for k in range(level):
         x=diff.ddim_reverse_sample(model,x,torch.tensor([k],device=dev),clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
     return x
+# HOI_REFINE_STEPS (comma list out of 1..8, default none): after the edit of these steps the current state is
+#   re-optimised for HOI_REFINE_ITERS Adam iterations (default 30, learning rate HOI_REFINE_LR, default 0.02)
+#   with the contact, penetration, jitter and table losses of the body-stage noise optimisation, evaluated on
+#   the motion the remaining deterministic steps produce. HOI_REFINE_KEEP (default 1.0) weights a term that
+#   keeps the joint rotations of that motion close to what the edited state would give without re-optimisation.
+REFINE=set(int(s) for s in os.environ.get('HOI_REFINE_STEPS','').split(',') if s)
+REFINE_ITERS=int(os.environ.get('HOI_REFINE_ITERS','30'));REFINE_LR=float(os.environ.get('HOI_REFINE_LR','0.02'));REFINE_KEEP=float(os.environ.get('HOI_REFINE_KEEP','1.0'))
+refine_log=[]
+if REFINE:
+    crit=flow.get_dno_cond('phase2');crit.reset();crit.set_global_prefix_lst([y['prefix']])
+    crit.set_current_seq([ci.smpldata_to_contact_pairs(first)[0].cut(context_frames,115)])
+def chain(z,n0):
+    for n in range(n0,8):
+        z=diff.ddim_sample(model,z,torch.tensor([7-n],device=dev),clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
+    return z
+def refine(z_edit,n):
+    """Re-optimise the edited state that enters step n (0-based) with the body-stage losses."""
+    with torch.no_grad():ref=chain(z_edit,n)
+    pose_rows=torch.as_tensor(poseids[1:].reshape(-1),device=dev)
+    v=z_edit.clone().requires_grad_(True);opt=torch.optim.Adam([v],lr=REFINE_LR);rec={'step':n+1}
+    for it in range(REFINE_ITERS):
+        with torch.enable_grad():
+            x=chain(v,n);lc,parts=crit(x);lk=((x-ref)[0,pose_rows]**2).mean()
+            loss=lc.sum()+REFINE_KEEP*lk
+            opt.zero_grad();loss.backward();opt.step()
+        if it in (0,REFINE_ITERS-1):
+            rec['first' if it==0 else 'last']=dict({k:float(q.sum()) for k,q in parts.items()},total=float(lc.sum()),keep=float(lk))
+    rec['rel_state_change']=float((v.detach()-z_edit).norm()/z_edit.norm())
+    refine_log.append(rec);print('REFINE',json.dumps(rec),flush=True)
+    return v.detach()
 print('alphas_cumprod',[round(float(v),4) for v in diff.alphas_cumprod],flush=True)
 @torch.no_grad()
 def sample(mode):
@@ -197,7 +227,8 @@ def sample(mode):
                 z=abp**.5*pred2+(1-abp)**.5*eps
             continue
         if mode=='guided':
-            z,_=edit_state(n,t,z)
+            z,same=edit_state(n,t,z)
+            if (n+1) in REFINE and not same:z=refine(z,n)
         z=diff.ddim_sample(model,z,tick,clip_denoised=False,model_kwargs=base['model_kwargs'],eta=0.)['sample']
     sample.last=decode(z)
     return to_action(sample.last)
@@ -214,5 +245,6 @@ if os.environ.get('HOI_BASELINE_ONLY'):
     print('GUIDANCE COMPLETE',flush=True);sys.exit(0)
 np.save(F/'baseline_dist.npy',render(control,F/'baseline.mp4')[1])
 result=sample('guided')
+if refine_log:(F/'refine_log.json').write_text(json.dumps(refine_log,indent=1))
 np.save(F/'final.npy',result);save_eval_state(F/'guided_sd.pt');np.save(F/'guided_dist.npy',render(result,F/'guided.mp4')[1])
 print('GUIDANCE COMPLETE',flush=True)
