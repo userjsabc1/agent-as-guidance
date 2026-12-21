@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    22,
+    98
+  ],
+  "cap_deg": 38.0,
+  "note": "提瓶初期手指已较接近，倾倒与回正间隙却大至约25–37厘米。用瓶上固定握点作目标，在连续帧校正肩肘。"
+}

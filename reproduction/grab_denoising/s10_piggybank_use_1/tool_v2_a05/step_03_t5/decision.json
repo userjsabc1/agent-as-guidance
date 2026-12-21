@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a piggybank.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮动作优化，完整结果保存在 `x_prime.npy`。\n\n- **第 1–15 帧**：保持给定起始动作不变。\n- **第 21–45 帧**：调整双肩、肘部和头颈，使人物更自然地伸手接近存钱罐。\n- **第 46–95 帧**：加强双手捧持、抬起查看和放回的动作，减少物体悬空感。\n- **第 96–111 帧**：逐渐减弱握持约束，使双手自然松开。\n\n**回看结果**：第 76–85 帧，左右手到物体表面的距离分别由 6.8、5.7 厘米缩小至 1.2、1.2 厘米。部分帧仍存在手部间隙，留给后续去噪继续收拢。\n\n人体根部、物体轨迹、原始数据形状及 dtype 均保持不变。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 91
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 83.1,
+    "usage": {
+      "input_tokens": 198748,
+      "cached_input_tokens": 134413,
+      "cache_write_input_tokens": 16243,
+      "output_tokens": 2061,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      21,
+      110
+    ],
+    "cap_deg": 30.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 15.31,
+    "frames_changed": 88
+  }
+}

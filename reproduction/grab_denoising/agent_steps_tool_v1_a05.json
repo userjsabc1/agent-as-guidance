@@ -1,0 +1,419 @@
+[
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_01_t7",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 77.9,
+  "input_tokens": 272785,
+  "cached_input_tokens": 190322,
+  "output_tokens": 2866,
+  "usd": 0.884
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_02_t6",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 60.6,
+  "input_tokens": 231358,
+  "cached_input_tokens": 158666,
+  "output_tokens": 2389,
+  "usd": 0.772
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_03_t5",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 57.6,
+  "input_tokens": 204080,
+  "cached_input_tokens": 137525,
+  "output_tokens": 1846,
+  "usd": 0.689
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_04_t4",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 66.2,
+  "input_tokens": 144161,
+  "cached_input_tokens": 93047,
+  "output_tokens": 2384,
+  "usd": 0.574
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_05_t3",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 70.6,
+  "input_tokens": 175783,
+  "cached_input_tokens": 117602,
+  "output_tokens": 3298,
+  "usd": 0.682
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_06_t2",
+  "tool": null,
+  "reverted": [
+   "object_xyz",
+   "object_axis_angle"
+  ],
+  "previews": 1,
+  "seconds": 63.1,
+  "input_tokens": 235791,
+  "cached_input_tokens": 162583,
+  "output_tokens": 2404,
+  "usd": 0.78
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_07_t1",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 71.1,
+  "input_tokens": 273770,
+  "cached_input_tokens": 194105,
+  "output_tokens": 2738,
+  "usd": 0.861
+ },
+ {
+  "case": "s10_flute_pass_1",
+  "step": "step_08_t0",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 75.7,
+  "input_tokens": 246904,
+  "cached_input_tokens": 172085,
+  "output_tokens": 3373,
+  "usd": 0.838
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_01_t7",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 74.9,
+  "input_tokens": 240458,
+  "cached_input_tokens": 166905,
+  "output_tokens": 2500,
+  "usd": 0.789
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_02_t6",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 55.5,
+  "input_tokens": 214973,
+  "cached_input_tokens": 146503,
+  "output_tokens": 2370,
+  "usd": 0.733
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_03_t5",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 68.5,
+  "input_tokens": 235597,
+  "cached_input_tokens": 162626,
+  "output_tokens": 2533,
+  "usd": 0.782
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_04_t4",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 2,
+  "seconds": 90.4,
+  "input_tokens": 192319,
+  "cached_input_tokens": 130686,
+  "output_tokens": 3173,
+  "usd": 0.708
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_05_t3",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 59.1,
+  "input_tokens": 162026,
+  "cached_input_tokens": 106796,
+  "output_tokens": 2258,
+  "usd": 0.607
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_06_t2",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation"
+  ],
+  "previews": 1,
+  "seconds": 65.7,
+  "input_tokens": 266112,
+  "cached_input_tokens": 187038,
+  "output_tokens": 3266,
+  "usd": 0.874
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_07_t1",
+  "tool": null,
+  "reverted": [
+   "object_xyz",
+   "object_axis_angle"
+  ],
+  "previews": 1,
+  "seconds": 70.5,
+  "input_tokens": 228354,
+  "cached_input_tokens": 158425,
+  "output_tokens": 2461,
+  "usd": 0.756
+ },
+ {
+  "case": "s10_pyramidmedium_inspect_1",
+  "step": "step_08_t0",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 50.4,
+  "input_tokens": 250562,
+  "cached_input_tokens": 173501,
+  "output_tokens": 2241,
+  "usd": 0.807
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_01_t7",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 74.1,
+  "input_tokens": 268444,
+  "cached_input_tokens": 186835,
+  "output_tokens": 2744,
+  "usd": 0.869
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_02_t6",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 61.1,
+  "input_tokens": 208142,
+  "cached_input_tokens": 140830,
+  "output_tokens": 2278,
+  "usd": 0.716
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_03_t5",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 50.4,
+  "input_tokens": 207474,
+  "cached_input_tokens": 140268,
+  "output_tokens": 2231,
+  "usd": 0.712
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_04_t4",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 71.7,
+  "input_tokens": 280541,
+  "cached_input_tokens": 197335,
+  "output_tokens": 2901,
+  "usd": 0.896
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_05_t3",
+  "tool": null,
+  "reverted": [
+   "object_xyz",
+   "object_axis_angle"
+  ],
+  "previews": 1,
+  "seconds": 64.6,
+  "input_tokens": 250858,
+  "cached_input_tokens": 173755,
+  "output_tokens": 2243,
+  "usd": 0.808
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_06_t2",
+  "tool": null,
+  "reverted": [
+   "object_xyz",
+   "object_axis_angle",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 69.6,
+  "input_tokens": 274393,
+  "cached_input_tokens": 195253,
+  "output_tokens": 2831,
+  "usd": 0.86
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_07_t1",
+  "tool": null,
+  "reverted": [
+   "root_xyz",
+   "object_xyz",
+   "object_axis_angle",
+   "root_orientation",
+   "conditioning_frames"
+  ],
+  "previews": 1,
+  "seconds": 62.6,
+  "input_tokens": 257382,
+  "cached_input_tokens": 179037,
+  "output_tokens": 2827,
+  "usd": 0.846
+ },
+ {
+  "case": "s10_waterbottle_pour_1",
+  "step": "step_08_t0",
+  "tool": null,
+  "reverted": [
+   "object_xyz",
+   "object_axis_angle"
+  ],
+  "previews": 1,
+  "seconds": 66.8,
+  "input_tokens": 261638,
+  "cached_input_tokens": 183002,
+  "output_tokens": 2568,
+  "usd": 0.84
+ }
+]

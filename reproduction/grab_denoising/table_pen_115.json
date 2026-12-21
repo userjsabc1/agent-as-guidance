@@ -1,0 +1,922 @@
+[
+ {
+  "name": "s10_airplane_fly_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_airplane_pass_1",
+  "naive": 61,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 13.1
+ },
+ {
+  "name": "s10_alarmclock_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_alarmclock_see_1",
+  "naive": 8,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_apple_eat_1",
+  "naive": 7,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_apple_pass_1",
+  "naive": 42,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_banana_eat_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_banana_pass_1",
+  "naive": 23,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_banana_peel_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_banana_peel_2",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_binoculars_pass_1",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_binoculars_see_1",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_bowl_drink_1_Retake",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_bowl_drink_2",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_bowl_pass_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_camera_browse_1",
+  "naive": 9,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_camera_pass_1",
+  "naive": 13,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_camera_takepicture_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_camera_takepicture_2",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_camera_takepicture_3",
+  "naive": 4,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.6
+ },
+ {
+  "name": "s10_cubelarge_inspect_1",
+  "naive": 9,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cubelarge_pass_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cubemedium_inspect_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cubemedium_pass_1",
+  "naive": 3,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cubesmall_inspect_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cubesmall_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cup_drink_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cup_drink_2",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cup_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cup_pour_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cylinderlarge_inspect_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cylinderlarge_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cylindermedium_inspect_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cylindermedium_pass_1",
+  "naive": 27,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_cylindersmall_inspect_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_cylindersmall_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_doorknob_use_1",
+  "naive": 61,
+  "inside": 18,
+  "max_depth_cm": 1.4,
+  "context_pen": 0,
+  "table_thick_cm": 1.4
+ },
+ {
+  "name": "s10_doorknob_use_2",
+  "naive": 58,
+  "inside": 3,
+  "max_depth_cm": 1.5,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_duck_pass_1",
+  "naive": 15,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.5
+ },
+ {
+  "name": "s10_elephant_inspect_1",
+  "naive": 11,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_elephant_pass_1",
+  "naive": 13,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_eyeglasses_wear_1",
+  "naive": 7,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_flashlight_on_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_flashlight_on_2",
+  "naive": 9,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_flute_pass_1",
+  "naive": 17,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_flute_play_1",
+  "naive": 3,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_fryingpan_cook_1",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_fryingpan_cook_2",
+  "naive": 8,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_gamecontroller_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_gamecontroller_play_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_hammer_pass_1",
+  "naive": 23,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.7
+ },
+ {
+  "name": "s10_hammer_use_1",
+  "naive": 15,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.7
+ },
+ {
+  "name": "s10_hammer_use_2",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.3
+ },
+ {
+  "name": "s10_hammer_use_3",
+  "naive": 27,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.4
+ },
+ {
+  "name": "s10_hand_inspect_1",
+  "naive": 17,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.6
+ },
+ {
+  "name": "s10_hand_pass_1",
+  "naive": 29,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.7
+ },
+ {
+  "name": "s10_hand_shake_1",
+  "naive": 37,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.5
+ },
+ {
+  "name": "s10_headphones_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 4.6
+ },
+ {
+  "name": "s10_headphones_use_1",
+  "naive": 39,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 4.8
+ },
+ {
+  "name": "s10_knife_chop_1",
+  "naive": 9,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_knife_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_knife_peel_1",
+  "naive": 13,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 4.8
+ },
+ {
+  "name": "s10_lightbulb_pass_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.0
+ },
+ {
+  "name": "s10_lightbulb_screw_1",
+  "naive": 37,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 5.0
+ },
+ {
+  "name": "s10_mouse_pass_1",
+  "naive": 53,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 3.8
+ },
+ {
+  "name": "s10_mouse_use_1",
+  "naive": 42,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 4.2
+ },
+ {
+  "name": "s10_mug_drink_1",
+  "naive": 7,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_mug_drink_2",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_mug_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_mug_toast_1",
+  "naive": 43,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 4.3
+ },
+ {
+  "name": "s10_phone_call_1",
+  "naive": 47,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_phone_pass_1",
+  "naive": 69,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_piggybank_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_piggybank_use_1",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_pyramidlarge_pass_1",
+  "naive": 16,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_pyramidmedium_inspect_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_pyramidmedium_pass_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_pyramidsmall_inspect_1",
+  "naive": 12,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_scissors_pass_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 8.0
+ },
+ {
+  "name": "s10_scissors_use_1",
+  "naive": 62,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 7.5
+ },
+ {
+  "name": "s10_spherelarge_inspect_1",
+  "naive": 16,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 7.9
+ },
+ {
+  "name": "s10_spherelarge_pass_1",
+  "naive": 15,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 8.5
+ },
+ {
+  "name": "s10_spheremedium_inspect_1",
+  "naive": 32,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 7.1
+ },
+ {
+  "name": "s10_spheremedium_pass_1",
+  "naive": 20,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.9
+ },
+ {
+  "name": "s10_spheresmall_inspect_1",
+  "naive": 36,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.2
+ },
+ {
+  "name": "s10_spheresmall_pass_1",
+  "naive": 47,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.1
+ },
+ {
+  "name": "s10_stamp_pass_1",
+  "naive": 13,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_stamp_stamp_1",
+  "naive": 63,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.6
+ },
+ {
+  "name": "s10_stanfordbunny_inspect_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_stanfordbunny_pass_1",
+  "naive": 57,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.5
+ },
+ {
+  "name": "s10_stapler_pass_1",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_stapler_staple_1",
+  "naive": 55,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 6.1
+ },
+ {
+  "name": "s10_stapler_staple_2",
+  "naive": 11,
+  "inside": 6,
+  "max_depth_cm": 1.0,
+  "context_pen": 15,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_teapot_pass_1",
+  "naive": 6,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_teapot_pour_1",
+  "naive": 16,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_teapot_pour_2",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_toothpaste_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_toothpaste_squeeze_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_toothpaste_squeeze_2",
+  "naive": 5,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_toruslarge_inspect_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_toruslarge_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_torusmedium_inspect_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_torusmedium_pass_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_torussmall_inspect_1",
+  "naive": 2,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_torussmall_pass_1",
+  "naive": 0,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.0
+ },
+ {
+  "name": "s10_train_pass_1",
+  "naive": 24,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_train_play_1",
+  "naive": 39,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_watch_pass_1",
+  "naive": 34,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_waterbottle_drink_1",
+  "naive": 18,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_waterbottle_pass_1",
+  "naive": 8,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_waterbottle_pour_1",
+  "naive": 3,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_wineglass_drink_1",
+  "naive": 1,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_wineglass_drink_2",
+  "naive": 10,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_wineglass_pass_1",
+  "naive": 39,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ },
+ {
+  "name": "s10_wineglass_toast_1",
+  "naive": 13,
+  "inside": 0,
+  "max_depth_cm": 0.0,
+  "context_pen": 0,
+  "table_thick_cm": 1.1
+ }
+]

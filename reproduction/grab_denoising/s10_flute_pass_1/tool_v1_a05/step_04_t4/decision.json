@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_04_t4",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，保存为 `x_prime.npy`，共 115 帧，20 FPS。\n\n| 帧段 | 编辑内容 |\n|---|---|\n| 1–29 | 稳定人物站位，左手向桌面上的长笛靠近。 |\n| 30–44 | 调整肩、肘、腕及手指，完成握取和抬起。 |\n| 45–72 | 让长笛跟随握点向侧前方递出，头部随之转向。 |\n| 73–83 | 减速停留，为交接留出时间。 |\n| 84–115 | 手指松开，左臂自然回收。 |\n\n**回看结果：** 原片中长笛与左手明显分离的问题得到改善，递出和停顿的动作意图更加清楚。不过，场景中没有接收者，松手后的交接仍存在一定悬空感。\n\n已从磁盘重新读取 `x_prime.npy`，确认形状、字段和 dtype 与输入一致，所有数值均有限。预览保存在 `candidate.mp4`。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.9155,
+      "object_xyz_max_m": 1.006,
+      "object_rot_max_rad": 2.9088,
+      "root_orient_max_rad": 0.5356
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 66.2,
+    "usage": {
+      "input_tokens": 144161,
+      "cached_input_tokens": 93047,
+      "cache_write_input_tokens": 16138,
+      "output_tokens": 2384,
+      "reasoning_output_tokens": 62,
+      "commands": 4
+    }
+  }
+}

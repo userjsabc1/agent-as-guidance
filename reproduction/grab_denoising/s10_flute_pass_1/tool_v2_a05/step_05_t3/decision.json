@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_05_t3",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 **5/8 步**调整，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 25–35 帧**：引导左手逐渐靠近笛身。\n- **第 36–65 帧**：调整左肩和左肘，加强取笛及移动过程中的跟随。\n- **第 66–87 帧**：改善递出姿态，逐渐解除约束，过渡到收手。\n\n回看并比较两版后，保留了肩肘联动效果更好的版本。第 36–45 帧左手与笛身的平均间距由 **13.8 厘米降至 8.8 厘米**，第 56–65 帧由 **25.2 厘米降至 21.3 厘米**。\n\n中段仍有明显手物分离，尚未形成稳定握持，需要后续去噪继续改善。前 15 帧、人体根部及物体运动均保持不变。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 61
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 66.9,
+    "usage": {
+      "input_tokens": 142152,
+      "cached_input_tokens": 91300,
+      "cache_write_input_tokens": 15876,
+      "output_tokens": 1532,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "reach",
+    "hand": "left",
+    "frames_1based": [
+      25,
+      87
+    ],
+    "cap_deg": 55.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 25.63,
+    "frames_changed": 61
+  }
+}

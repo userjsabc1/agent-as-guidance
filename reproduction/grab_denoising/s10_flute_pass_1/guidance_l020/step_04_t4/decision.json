@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_04_t4",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "16",
+    "55",
+    "29"
+  ],
+  "review": "取物前右手在帧15–24已有32.7cm间隙，笛子在其后开始移动。从条件前缀结束后逐步带动肩肘提前接近，沿笛表面连续更新目标。",
+  "preview_review": "物体至最近指关节均距26.63→19.83cm，图中手靠近桌边，肩部形态可接受。"
+}

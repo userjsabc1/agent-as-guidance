@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is peeling a banana.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮 **t=5 动作优化**，完整的 115 帧结果保存在 `x_prime.npy`。\n\n- **第 1–15 帧**：保留给定起始动作。\n- **第 22–35 帧**：调整双臂伸展姿态，使右手更准确地接取香蕉。\n- **第 36–75 帧**：右手持续托握，左手分两次向外、向下拉动，强化剥香蕉皮的动作节奏。\n- **第 76–106 帧**：左手撤回，右手跟随香蕉回落至桌面，再逐渐松开。\n\n回看预览后，香蕉悬空和右手提前脱离的问题明显改善。第 66–75 帧右手到香蕉表面的分段距离从 **12.7 厘米降至 0.5 厘米**，第 86–95 帧从 **18.7 厘米降至 1.7 厘米**。\n\n人体根部、物体轨迹及原始数据格式均保持不变，手指精细接触留待后续去噪进一步收敛。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 85
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 73.6,
+    "usage": {
+      "input_tokens": 262687,
+      "cached_input_tokens": 183485,
+      "cache_write_input_tokens": 17994,
+      "output_tokens": 3048,
+      "reasoning_output_tokens": 0,
+      "commands": 6
+    }
+  }
+}

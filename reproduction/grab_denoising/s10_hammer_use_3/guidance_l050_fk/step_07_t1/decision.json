@@ -1,0 +1,41 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a hammer.",
+  "step": "step_07_t1",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，结果保存到当前目录的 `x_prime.npy`。\n\n**主要修改**\n- 第 0–12 帧：调整右臂接近锤柄的姿态，逐渐建立握持。\n- 第 13–80 帧：通过肩、肘、腕逆运动学重建挥锤动作，在第 37、56、78 帧安排三次击打，并加入短促回弹。\n- 第 81–94 帧：逐渐松手、收臂，衔接原有身体动作。\n\n**回看与验证**\n\n原动作中锤子曾明显脱离右手。修改后的预览中，锤子随右臂运动，三次下挥节奏清晰，不再飘到人物脸旁。\n\n已从磁盘重新读取 `x_prime.npy`，确认全部 115 帧、字段、形状和 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "object_xyz",
+      "object_axis_angle",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.7548,
+      "object_rot_max_rad": 4.1749,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 79
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 80.0,
+    "usage": {
+      "input_tokens": 223688,
+      "cached_input_tokens": 152792,
+      "cache_write_input_tokens": 18432,
+      "output_tokens": 3515,
+      "reasoning_output_tokens": 18,
+      "commands": 5
+    }
+  }
+}

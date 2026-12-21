@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    24,
+    98
+  ],
+  "cap_deg": 27.0,
+  "note": "右掌在瓶体抬升与倾倒期间明显漂移；在瓶体局部坐标下估计持握位置，以时变肩肘逆运动学保持握点。"
+}

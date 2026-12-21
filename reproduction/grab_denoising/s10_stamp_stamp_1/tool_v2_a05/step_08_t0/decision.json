@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is stamping a stamp.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮调整，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保持给定起始动作不变。\n- **第 19–108 帧**：调整右肩和右肘，稳定右手与印章的握点，减少提起、下压和放回过程中的滑脱。\n- **收尾阶段**：保留原有松手和撤臂动作。\n\n回看后，右手与印章的同步性有所改善。第 76–85 帧的手章间隙从 3.5 厘米降至 0.5 厘米，第 96–105 帧从 4.1 厘米降至 0.2 厘米。\n\n本轮最大关节旋转改变量为 8.7°，未改变人体根部、印章轨迹及原有盖章节奏。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 88
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 45.7,
+    "usage": {
+      "input_tokens": 135217,
+      "cached_input_tokens": 85500,
+      "cache_write_input_tokens": 14741,
+      "output_tokens": 1213,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "right",
+    "frames_1based": [
+      19,
+      108
+    ],
+    "cap_deg": 16.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 8.72,
+    "frames_changed": 88
+  }
+}

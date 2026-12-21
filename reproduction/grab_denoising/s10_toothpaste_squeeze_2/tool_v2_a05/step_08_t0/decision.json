@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is interacting with a toothpaste.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "第 8/8 步优化已完成，完整动作保存在 `x_prime.npy`，更新后的预览为 `candidate.mp4`。\n\n本轮重点改善右手握持牙膏时的悬空感，协调调整右肩、肘部和手腕，并平滑过渡。\n\n- **第 56–65 帧**：右手最近指关节到牙膏表面的距离由 0.9 cm 降至 0.6 cm。\n- **第 66–75 帧**：该距离由 1.7 cm 降至 0.9 cm。\n- 最大关节旋转调整为 4.9°。\n\n回看预览后，中段握持更加贴合，拿起、操作和放下牙膏的动作衔接自然，未见明显突跳。\n\n前 15 帧、人体根部位置与朝向、物体运动轨迹以及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 31
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 54.6,
+    "usage": {
+      "input_tokens": 121410,
+      "cached_input_tokens": 75582,
+      "cache_write_input_tokens": 15224,
+      "output_tokens": 1810,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  }
+}

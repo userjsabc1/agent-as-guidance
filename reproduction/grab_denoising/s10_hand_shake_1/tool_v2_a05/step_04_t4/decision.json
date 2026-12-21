@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is shakeing a hand.",
+  "step": "step_04_t4",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 4/8 步动作优化，完整结果保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n本轮重点解决**握手过程中右手与目标滑脱**的问题。\n\n- **第 28–35 帧**：调整右臂接近目标的轨迹。\n- **第 36–85 帧**：稳定右手在目标局部坐标系中的握点，使手臂更自然地跟随目标上下运动。\n- **第 86–100 帧**：逐渐解除握持约束，衔接放回和松手动作。\n\n回看预览后，中段握持更加连贯。第 56–65 帧的最近指关节距离由 **6.3 厘米降至 0.5 厘米**。放回阶段仍有少量间隙，留给后续去噪进一步收拢。\n\n本轮共调整 73 帧，最大关节旋转改变量为 14.5°，保留了前 15 帧起始动作、人体根部及物体运动。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 73
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 42.9,
+    "usage": {
+      "input_tokens": 119576,
+      "cached_input_tokens": 74683,
+      "cache_write_input_tokens": 14289,
+      "output_tokens": 1006,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "right",
+    "frames_1based": [
+      27,
+      101
+    ],
+    "cap_deg": 22.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 14.5,
+    "frames_changed": 73
+  }
+}

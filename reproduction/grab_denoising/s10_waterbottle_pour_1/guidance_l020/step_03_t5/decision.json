@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    23,
+    98
+  ],
+  "cap_deg": 32.0,
+  "note": "第86–95帧瓶子仍在下降并旋回，但持瓶侧手远离，扩大逆运动学修正范围以维持倾倒结束时的握持。"
+}

@@ -1,0 +1,13 @@
+{
+    "debug": false,
+    "mini": false,
+    "pred2": false,
+    "classifier": "hoidini_data/evaluation/classifier_C30Datarep_DataRep_loc_6d",
+    "out_path": "reproduction/grab",
+    "crop_method": "opt_1",
+    "crop_start": false,
+    "action_rec_weights": "hoidini_data/evaluation/exp_121_model_CVAE_object_nojoint_lr_0-0005_batchsize_1_000500.p",
+    "dataset_path": "hoidini_data/datasets/GRAB_RETARGETED_compressed",
+    "experiments_json": "hoidini_data/evaluation/paper_results_grab/result_paths_per_experiment.json",
+    "imos_files_path": "hoidini_data/evaluation/paper_results_grab/imos_exp_31_model_Interaction_Prior_Posterior_CVAE_clip_lr_0-0005_batchsize_64_latentD_100_languagemodel_clip_usediscriminator_False"
+}

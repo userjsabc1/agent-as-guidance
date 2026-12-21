@@ -1,0 +1,68 @@
+{
+  "base": {
+    "n": 4,
+    "fid": 1.2028229754235893,
+    "ave": 0.06087995320558548,
+    "ira_percent": 0.0,
+    "diversity": 0.7395123243331909,
+    "geometry": {
+      "mean_penetration_dist": -0.006354640382498046,
+      "mean_float_dist": 0.002364956817956592,
+      "std_penetration_dist": 0.0014238981116072589,
+      "std_float_dist": 0.004096225366407237,
+      "penetration_frame_ratio": 0.6833333333333333,
+      "float_frame_ratio": 0.008333333333333333
+    },
+    "cases": {
+      "s10/hand_shake_1": {
+        "ave": 0.07885430753231049,
+        "rank": 11
+      },
+      "s10/stamp_stamp_1": {
+        "ave": 0.046997975558042526,
+        "rank": 18
+      },
+      "s10/toothpaste_squeeze_2": {
+        "ave": 0.009939771145582199,
+        "rank": 10
+      },
+      "s10/torusmedium_inspect_1": {
+        "ave": 0.10772775858640671,
+        "rank": 18
+      }
+    }
+  },
+  "guided": {
+    "n": 4,
+    "fid": 1.1586072228983721,
+    "ave": 0.045025255996733904,
+    "ira_percent": 0.0,
+    "diversity": 0.7820042967796326,
+    "geometry": {
+      "mean_penetration_dist": -0.010221253907194808,
+      "mean_float_dist": 0.03608947762115595,
+      "std_penetration_dist": 0.004622363951408985,
+      "std_float_dist": 0.01913154737363442,
+      "penetration_frame_ratio": 0.35833333333333334,
+      "float_frame_ratio": 0.5083333333333333
+    },
+    "cases": {
+      "s10/hand_shake_1": {
+        "ave": 0.05968499928712845,
+        "rank": 11
+      },
+      "s10/stamp_stamp_1": {
+        "ave": 0.028722167015075684,
+        "rank": 12
+      },
+      "s10/toothpaste_squeeze_2": {
+        "ave": 0.016113536432385445,
+        "rank": 8
+      },
+      "s10/torusmedium_inspect_1": {
+        "ave": 0.07558032125234604,
+        "rank": 5
+      }
+    }
+  }
+}

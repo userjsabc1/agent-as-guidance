@@ -1,0 +1,27 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_08_t0",
+  "decision": "reachlook",
+  "action": "reachlook",
+  "frames_inclusive_1based": [
+    77,
+    113
+  ],
+  "side": "left",
+  "reason": "The right hand is close to the pyramid in the first grasp and the left arrives later. Around frames 86\u2013105 the left finger bases drift to 10\u201311 cm and the face turns about 21\u201328 degrees away; refine late support and looking direction with a smaller angular cap.",
+  "edits": [
+    "Frame-local target direction from the head to the transformed solid centroid, limited geodesic head reorientation with temporal smoothing.",
+    "Damped two-joint CCD toward nearest object surface with palm thickness allowance and smooth frame boundaries."
+  ],
+  "rot_limit_deg": 9.0,
+  "median_head_direction_error_deg_before_after": [
+    24.81,
+    16.9
+  ],
+  "median_finger_base_surface_gap_cm_before_after": [
+    8.59,
+    5.27
+  ],
+  "reloaded_candidate": true
+}

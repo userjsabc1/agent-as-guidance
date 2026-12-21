@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_02_t6",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "21",
+    "53",
+    "20"
+  ],
+  "review": "帧25–54笛子开始离开桌面，右手比左手近但仍有26–32cm间隔。通过肩肘协同向笛表面靠拢，帧53前平滑退出。",
+  "preview_review": "改动帧最近手指关节到网格平均距离28.25→20.43cm，右肘保持弯曲，改善部分间隔。"
+}

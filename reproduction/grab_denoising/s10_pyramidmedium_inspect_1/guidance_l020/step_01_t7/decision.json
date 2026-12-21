@@ -1,0 +1,22 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_01_t7",
+  "decision": "gaze",
+  "action": "gaze",
+  "frames_inclusive_1based": [
+    35,
+    115
+  ],
+  "side": null,
+  "reason": "At frames 77\u2013115 the subject faces away from the pyramid while continuing to circle it. Aim the face toward its centroid during the approach and close inspection.",
+  "edits": [
+    "Frame-local target direction from the head to the transformed solid centroid, limited geodesic head reorientation with temporal smoothing."
+  ],
+  "rot_limit_deg": 22.0,
+  "median_head_direction_error_deg_before_after": [
+    75.73,
+    56.01
+  ],
+  "reloaded_candidate": true
+}

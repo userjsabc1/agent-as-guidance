@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is stamping a stamp.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "本轮调整已完成，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保留给定起始动作。\n- **第 16–25 帧**：引导右手接近印章，调整头部朝向。\n- **第 26–103 帧**：通过脊柱、右肩、肘、腕联合逆运动学，加强右手对印章移动、抬起和下压的跟随。\n- **第 104–115 帧**：逐渐减弱修正，保留收尾动作。\n\n回看后，右手与印章的运动关联明显增强。第 46–55 帧的手章距离中位数从 27.6 厘米降至 7.0 厘米，第 86–95 帧从 20.3 厘米降至 3.1 厘米。\n\n中段快速抬章时仍存在一定间隙，留给后续去噪进一步收拢。人体根部和物体轨迹均未修改。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 93
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 83.3,
+    "usage": {
+      "input_tokens": 164554,
+      "cached_input_tokens": 107783,
+      "cache_write_input_tokens": 17423,
+      "output_tokens": 2377,
+      "reasoning_output_tokens": 10,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      110
+    ],
+    "cap_deg": 85.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 29.42,
+    "frames_changed": 93
+  }
+}

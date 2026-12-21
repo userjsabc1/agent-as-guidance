@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    44,
+    98
+  ],
+  "cap_deg": 38.0,
+  "note": "前半段右手已靠近瓶；主要修正持瓶后半段，尤其倾倒至放回时右手漂离的位置，保留初次抓取。"
+}

@@ -8,6 +8,18 @@ generator weights, sampler and step count stay as released. Proposal: [docs/prop
 x_t --agent revises--> x_t' --denoise one step--> x_{t-1}
 ```
 
+## Two lines of work
+
+| Line | Generator | Where |
+| --- | --- | --- |
+| Human-human | InterGen (DDIM-50) | `agent_guidance/`, `baselines/`, `scripts/`, `docs/` (described below) |
+| Human-object | HOIDiNi on GRAB (8-step DDIM after noise optimisation) | `hoidini/` (upstream code, see [README_HOIDINI.md](README_HOIDINI.md) and [INSTALL.md](INSTALL.md)), `reproduction/` |
+
+For the human-object line, the per-step editor, prompts, tools and metric scripts are in `reproduction/guidance/`;
+results per case are in `reproduction/grab_denoising/`. Current conclusions:
+[reproduction/guidance/CONCLUSIONS_2026-12-20.md](reproduction/guidance/CONCLUSIONS_2026-12-20.md).
+The two lines have separate environments (`pyproject.toml` for the first, `requirements.txt` / `setup.sh` for the second).
+
 ## Layout
 
 | Path | What |

@@ -1,0 +1,14 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_03_t5",
+  "action": "ik",
+  "parameters": [
+    "right",
+    "19",
+    "54",
+    "27"
+  ],
+  "review": "帧25–54的右手间隙仍为22–27cm；扩大伸手准备区间和肩肘角度，保留后续物体远离时的自然松开。",
+  "preview_review": "受影响帧最近手指距离26.93→19.69cm。渲染中右前臂更靠近桌面，未反向扭转。"
+}

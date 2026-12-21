@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    22,
+    98
+  ],
+  "cap_deg": 38.0,
+  "note": "第76–95帧瓶轴倾斜后回正，持瓶手仍与瓶分离；调整右肩与肘，使手掌跟随同一瓶体局部握点直至回桌。"
+}

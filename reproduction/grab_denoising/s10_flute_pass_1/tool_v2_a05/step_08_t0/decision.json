@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 8/8 步动作优化，完整结果保存在 `x_prime.npy`。\n\n本轮重点修正了**左手递出长笛时，手与笛身明显分离**的问题。\n\n- **第 26–35 帧**：引导左手逐渐靠近握点。\n- **第 36–85 帧**：约束左手跟随笛身运动，强化转身、伸臂递交的动作。\n- **第 86–89 帧**：逐渐解除握持约束，过渡到收手。\n\n回看预览后，递笛动作更加连贯。第 66–75 帧左手与笛身的最近间距由 **7.6 厘米降至 3.3 厘米**，第 76–85 帧由 **8.6 厘米降至 2.2 厘米**。仍有少量间隙，但明显的悬空感已减轻。\n\n已验证前 15 帧、人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 62
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 56.8,
+    "usage": {
+      "input_tokens": 206052,
+      "cached_input_tokens": 138991,
+      "cache_write_input_tokens": 14597,
+      "output_tokens": 1575,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "left",
+    "frames_1based": [
+      26,
+      89
+    ],
+    "cap_deg": 26.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 14.69,
+    "frames_changed": 62
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case": "waterbottle",
+  "action": "anchor",
+  "hand": "right",
+  "frames_1based": [
+    57,
+    98
+  ],
+  "cap_deg": 29.0,
+  "note": "第36–45帧已有近距离握持，将编辑集中于倾倒前夕至回放，随瓶旋转带动右臂，尽量延续瓶握持。"
+}
