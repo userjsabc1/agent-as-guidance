@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is pouring a waterbottle.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 8/8 步动作调整，完整结果保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 16–28 帧**：逐渐调整头部朝向，使人物在伸手取瓶时更关注水瓶。\n- **第 29–99 帧**：加强头部对瓶身的平滑跟随，尤其是倾倒阶段，让操作意图更明确。\n- **第 100–111 帧**：逐渐解除视线跟随，保留放下水瓶后的自然转头。\n\n回看预览后，倾倒时人物的注意方向更贴近水瓶，原有握瓶动作与节奏得到保留。放回阶段仍存在少量手瓶间隙。\n\n本次共调整 96 帧，最大关节旋转变化为 12.1°，前 15 帧、人体根部、物体轨迹及输入数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 96
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 59.6,
+    "usage": {
+      "input_tokens": 224922,
+      "cached_input_tokens": 153364,
+      "cache_write_input_tokens": 14722,
+      "output_tokens": 1717,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is interacting with a eyeglasses.",
+  "step": "step_07_t1",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 7/8 步动作微调，完整结果保存在 `x_prime.npy`。\n\n- **第 39–61 帧**：微调左肩和左肘，使举起眼镜、靠近面部时的握持更加贴合。\n- **第 46–55 帧**：左手最近指关节与眼镜表面的距离由 0.9 厘米缩小至 0.8 厘米。\n- 回看候选预览，拿起、试戴、摘下和放回眼镜的动作衔接自然，保留了原来的转头与双手配合节奏。\n\n实际调整了 21 帧，最大关节旋转变化为 **1.82°**。前 15 帧、人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 21
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 53.2,
+    "usage": {
+      "input_tokens": 122906,
+      "cached_input_tokens": 76770,
+      "cache_write_input_tokens": 15532,
+      "output_tokens": 1494,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "grip",
+    "hand": "left",
+    "frames_1based": [
+      39,
+      61
+    ],
+    "cap_deg": 4.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 1.82,
+    "frames_changed": 21
+  }
+}

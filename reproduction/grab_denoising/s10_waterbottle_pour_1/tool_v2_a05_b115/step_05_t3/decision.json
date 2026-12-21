@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is pouring a waterbottle.",
+  "step": "step_05_t3",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 5/8 步（t=3）的姿态调整，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 16–45 帧**：调整右肩、右肘和头部朝向，使人物更自然地接近水瓶。\n- **第 46–95 帧**：加强右手对瓶身的跟随，使倾倒动作更加明确。\n- **第 96–112 帧**：改善放回水瓶时的手臂跟随，并逐渐过渡到松手姿态。\n\n回看后，右手与瓶身的平均间隙在第 46–55 帧由 12.3 cm 缩至 7.5 cm，第 96–105 帧由 28.7 cm 缩至 18.5 cm。放回阶段仍存在手瓶分离，尚未形成完全稳定的抓握。\n\n前 15 帧、人体根部及物体运动轨迹保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 95
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 52.1,
+    "usage": {
+      "input_tokens": 119444,
+      "cached_input_tokens": 74360,
+      "cache_write_input_tokens": 14480,
+      "output_tokens": 1250,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      112
+    ],
+    "cap_deg": 65.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 37.28,
+    "frames_changed": 95
+  }
+}

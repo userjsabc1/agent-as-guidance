@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a lightbulb.",
+  "step": "step_01_t7",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮动作调整，完整结果保存在 `x_prime.npy`。\n\n- **第 1–15 帧**：保留给定的起始动作。\n- **第 16–25 帧**：左手主动接近灯泡，头部转向操作目标。\n- **第 26–75 帧**：协调脊柱、肩膀、肘部和手腕，让左手随灯泡抬起并向外递出。\n- **第 76–89 帧**：逐渐解除接触，过渡到收手动作。\n- **第 90–115 帧**：平滑身体姿态，减少无关摆动。\n\n回看后，原先灯泡明显悬空的问题得到改善。第 26–75 帧左手指关节到灯泡表面的分段距离从约 35–51 厘米降至 **2–4 毫米**，递交意图更加清晰。当前仍是早期去噪阶段，手指握持细节留待后续收敛。\n\n人体根部、物体轨迹及原始数据格式均保持不变。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 101.5,
+    "usage": {
+      "input_tokens": 234727,
+      "cached_input_tokens": 163341,
+      "cache_write_input_tokens": 18922,
+      "output_tokens": 3083,
+      "reasoning_output_tokens": 0,
+      "commands": 6
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "left",
+    "frames_1based": [
+      16,
+      89
+    ],
+    "cap_deg": 85.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 29.71,
+    "frames_changed": 72
+  }
+}

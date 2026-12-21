@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a lightbulb.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 **6/8 步（t=2）** 的动作调整，完整结果已保存为 `x_prime.npy`。\n\n- **第 1–15 帧**：保留给定的起始动作。\n- **第 18–55 帧**：调整左肩和左肘，使左手更自然地接近灯泡。\n- **第 56–95 帧**：加强左手对灯泡握点的跟随，突出拿起、抬升和向外递送的动作。\n- **第 96–102 帧**：逐渐解除握点约束，过渡到松手。\n\n回看预览后，手与灯泡脱离的现象明显减轻。第 56–65 帧的间距由 19.0 厘米降至 3.0 厘米，第 86–95 帧由 28.4 厘米降至 **0.5 厘米**。递送中段仍有部分间隙，留待后续去噪收拢。\n\n人体根部、灯泡运动轨迹及原始数据格式均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 83
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 60.7,
+    "usage": {
+      "input_tokens": 120370,
+      "cached_input_tokens": 74948,
+      "cache_write_input_tokens": 14818,
+      "output_tokens": 1287,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "left",
+    "frames_1based": [
+      18,
+      102
+    ],
+    "cap_deg": 39.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 33.78,
+    "frames_changed": 83
+  }
+}

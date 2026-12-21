@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is interacting with a eyeglasses.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 3/8 步（t=5）姿态优化，完整动作保存在 `x_prime.npy`，更新后的预览为 `candidate.mp4`。\n\n- **第 1–35 帧**：保留原始动作，避免破坏已有的伸手和抓取姿态。\n- **第 36–45 帧**：逐渐调整双肩和肘部，使双手跟随眼镜抬起。\n- **第 46–85 帧**：收紧双手与镜框的间隙，强化双手试戴眼镜的动作。\n- **第 86–115 帧**：改善眼镜下降时的双手跟随，并在末尾逐渐减弱约束，形成松手过渡。\n\n**回看结果**：试戴和放回眼镜的动作更加明确。第 86–95 帧，左右手到眼镜的距离分别从 8.6、8.8 厘米缩小至 3.6、3.3 厘米。仍保留少量间隙，供后续去噪继续收敛。\n\n人体根部、物体轨迹及输入数据格式均保持不变。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 80
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 86.4,
+    "usage": {
+      "input_tokens": 256674,
+      "cached_input_tokens": 178560,
+      "cache_write_input_tokens": 16906,
+      "output_tokens": 2695,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  }
+}
