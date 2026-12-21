@@ -1,0 +1,70 @@
+{
+  "guided": {
+    "n": 10,
+    "fid": 0.6402281496711153,
+    "ave": 0.09308569012209773,
+    "ira_percent": 0.0,
+    "diversity": 0.9776122570037842,
+    "geometry": {
+      "mean_penetration_dist": -0.00649694123854779,
+      "mean_float_dist": 0.05457983122508096,
+      "std_penetration_dist": 0.0027678208465082305,
+      "std_float_dist": 0.08339263814930589,
+      "penetration_frame_ratio": 0.44333333333333336,
+      "float_frame_ratio": 0.36666666666666664
+    },
+    "ira_percent_real_motion": 30.0,
+    "cases": {
+      "s10/banana_peel_1": {
+        "ave": 0.09001932293176651,
+        "rank": 23,
+        "rank_real_motion": 9
+      },
+      "s10/eyeglasses_wear_1": {
+        "ave": 0.010034658946096897,
+        "rank": 8,
+        "rank_real_motion": 1
+      },
+      "s10/hand_shake_1": {
+        "ave": 0.06974229961633682,
+        "rank": 11,
+        "rank_real_motion": 20
+      },
+      "s10/knife_chop_1": {
+        "ave": 0.10091668367385864,
+        "rank": 17,
+        "rank_real_motion": 4
+      },
+      "s10/lightbulb_pass_1": {
+        "ave": 0.31490394473075867,
+        "rank": 10,
+        "rank_real_motion": 1
+      },
+      "s10/piggybank_use_1": {
+        "ave": 0.1617746651172638,
+        "rank": 18,
+        "rank_real_motion": 2
+      },
+      "s10/stamp_stamp_1": {
+        "ave": 0.070260189473629,
+        "rank": 14,
+        "rank_real_motion": 6
+      },
+      "s10/toothpaste_squeeze_2": {
+        "ave": 0.010787377133965492,
+        "rank": 9,
+        "rank_real_motion": 6
+      },
+      "s10/torusmedium_inspect_1": {
+        "ave": 0.044370632618665695,
+        "rank": 28,
+        "rank_real_motion": 1
+      },
+      "s10/waterbottle_pour_1": {
+        "ave": 0.05804712697863579,
+        "rank": 12,
+        "rank_real_motion": 17
+      }
+    }
+  }
+}

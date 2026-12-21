@@ -34,6 +34,8 @@ for mode in modes:
         pred=e.our_action_pred_gen.reshape(N,-1)
         target=e.intent_gt.reshape(N,-1).argmax(-1)
         ranks=(pred>pred.gather(1,target[:,None])).sum(1)+1
+        pred_gt=e.our_action_pred_gt.reshape(N,-1)   # the same classifier on the real GRAB motion of each case
+        ranks_gt=(pred_gt>pred_gt.gather(1,target[:,None])).sum(1)+1
         aves=[ev.calc_AVE(j,k).item() for j,k in zip(e.joints_gen,e.joints_gt)]
         import warnings
         with warnings.catch_warnings():
@@ -44,7 +46,8 @@ for mode in modes:
         except Exception: div=float('nan')
         out[mode]=dict(n=N,fid=fid,ave=float(np.mean(aves)),ira_percent=100*(ranks==1).sum().item()/N,diversity=div,
                        geometry=e._calc_interaction_metrics()['dist_gen'],
-                       cases={n:dict(ave=a,rank=r) for n,a,r in zip(e.names,aves,ranks.tolist())})
+                       ira_percent_real_motion=100*(ranks_gt==1).sum().item()/N,
+                       cases={n:dict(ave=a,rank=r,rank_real_motion=g) for n,a,r,g in zip(e.names,aves,ranks.tolist(),ranks_gt.tolist())})
     print(mode,{k:v for k,v in out[mode].items() if k!='cases'},flush=True)
     del e
 (root/f'metrics_official_{tag}.json').write_text(json.dumps(out,indent=2))
