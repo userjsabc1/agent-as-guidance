@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_06_t2",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 6/8 步调整，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 24–35 帧**：引导左手逐渐靠近笛身，为抓取做准备。\n- **第 36–65 帧**：联动左锁骨、肩、肘和腕，改善取笛及转身过程中的跟随。\n- **第 66–87 帧**：加强向外递出的姿态，逐渐解除握持约束，过渡到收手。\n\n回看后，递笛动作更加明确。第 56–65 帧左手与笛身的平均间距由 **23.1 厘米降至 13.9 厘米**，第 76–85 帧由 **11.9 厘米降至 6.5 厘米**。\n\n转身阶段仍有可见的手物分离，留待后续去噪继续改善。前 15 帧、人体根部及物体运动均保持不变。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 64
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 67.0,
+    "usage": {
+      "input_tokens": 213444,
+      "cached_input_tokens": 144852,
+      "cache_write_input_tokens": 16128,
+      "output_tokens": 2471,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  }
+}

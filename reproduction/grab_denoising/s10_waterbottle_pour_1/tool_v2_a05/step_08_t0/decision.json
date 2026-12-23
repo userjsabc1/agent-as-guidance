@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is pouring a waterbottle.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 8/8 步优化，完整的 115 帧动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n**调整内容**\n- 第 59–112 帧：修正右臂姿态，使右手在抬瓶、倾倒和回落过程中更稳定地跟随瓶身。\n- 保留前 15 帧起始动作、人体根部及物体运动轨迹。\n\n**回看与检查**\n- 第 76–85 帧：右手指关节到瓶面的最近距离由 7.8 cm 降至 0.1 cm。\n- 第 86–95 帧：由 5.1 cm 降至 0.5 cm。\n\n倾倒阶段的手瓶分离明显改善，放瓶阶段仍存在少量间隙。本轮实际修改 52 帧，最大关节旋转改变量为 21.6°。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 52
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 52.4,
+    "usage": {
+      "input_tokens": 203730,
+      "cached_input_tokens": 137033,
+      "cache_write_input_tokens": 14233,
+      "output_tokens": 1273,
+      "reasoning_output_tokens": 0,
+      "commands": 4
+    }
+  },
+  "tool": {
+    "action": "anchor",
+    "hand": "right",
+    "frames_1based": [
+      59,
+      112
+    ],
+    "cap_deg": 32.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 21.55,
+    "frames_changed": 52
+  }
+}

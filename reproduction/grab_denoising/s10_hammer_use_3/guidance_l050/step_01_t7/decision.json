@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a hammer.",
+  "step": "step_01_t7",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成编辑，完整动作已保存至 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 0–114 帧**：重建站姿与右手握锤关系，消除原动作中明显的锤子悬浮、脱手和身体漂移。\n- **第 30、60、95 帧**：安排三次落锤，加入蓄力、加速下砸和短暂回弹，第三次挥锤幅度最大。\n- **回看结果**：三次敲击动作清晰可辨，手与锤子同步运动。三次落锤时，锤头最低点距桌面均约 0.27 毫米。\n\n已从磁盘重新读取并验证 `x_prime.npy`，共 115 帧，字段、形状和 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 88.5,
+    "usage": {
+      "input_tokens": 276837,
+      "cached_input_tokens": 196068,
+      "cache_write_input_tokens": 19561,
+      "output_tokens": 4016,
+      "reasoning_output_tokens": 123,
+      "commands": 6
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is stamping a stamp.",
+  "step": "step_02_t6",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "本轮调整已完成，完整动作保存在 `x_prime.npy`，对应预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保留给定的起始动作。\n- **第 16–106 帧**：调整右肩、手臂和抓握姿态，使右手更主动地跟随印章，同时调整头部朝向，加强对操作区域的注视。\n- **第 107–115 帧**：保留原有收尾动作。\n\n回看发现，右手与印章的距离明显缩短，尤其第 46–55 帧从 30.5 厘米降至 16.3 厘米，第 86–95 帧从 32.9 厘米降至 16.2 厘米。\n\n目前仍有部分脱手现象，尚未形成完全稳定的握持。本轮优先改善动作方向和交互意图，为后续去噪保留调整空间。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 89
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 53.2,
+    "usage": {
+      "input_tokens": 219262,
+      "cached_input_tokens": 148096,
+      "cache_write_input_tokens": 14330,
+      "output_tokens": 1592,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      16,
+      106
+    ],
+    "cap_deg": 70.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 33.78,
+    "frames_changed": 89
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整的 115 帧动画已保存至 `x_prime.npy`。\n\n**主要调整**（帧号从 0 开始）\n- **0–31 帧**：重排准备动作，调整左肩、肘和手腕，让左手自然靠近桌上的长笛。\n- **32–43 帧**：通过逆运动学校正握点，加入短暂停顿，再平滑起笛。\n- **44–89 帧**：让长笛跟随左手的位置和旋转，协调转身与伸臂。\n- **90–114 帧**：放缓递出动作，保持等待对方接取的姿势。\n\n**回看结果**：原片中长笛脱离手部、突然飞回桌面的问题已消除。新版呈现出取笛、抬起、递出、等待接取的连续动作。\n\n已重新生成 `candidate.mp4`，并从磁盘读回验证 `x_prime.npy`，确认形状、字段、dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.2032,
+      "object_xyz_max_m": 1.1553,
+      "object_rot_max_rad": 3.0987,
+      "root_orient_max_rad": 0.3974
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 75.7,
+    "usage": {
+      "input_tokens": 246904,
+      "cached_input_tokens": 172085,
+      "cache_write_input_tokens": 17983,
+      "output_tokens": 3373,
+      "reasoning_output_tokens": 0,
+      "commands": 5
+    }
+  }
+}

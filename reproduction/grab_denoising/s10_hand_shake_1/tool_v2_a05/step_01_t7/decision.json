@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is shakeing a hand.",
+  "step": "step_01_t7",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮调整，完整动作保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 1–15 帧**：保留给定起始动作。\n- **第 16–35 帧**：平滑上身姿态，调整视线，让右手提前伸向目标。\n- **第 36–95 帧**：通过肩肘逆运动学，让右手持续贴近目标，跟随其上下运动。\n- **第 96–115 帧**：逐渐解除握手约束，过渡到松手和收回手臂。\n\n回看后，原先右手与目标明显分离的问题得到改善。第 36–95 帧各段的最近指关节到目标表面距离由约 10–44 厘米降至 **0.1–0.2 厘米**。考虑到当前仍是第一步去噪，手指包覆和局部接触细节留待后续去噪完善。\n\n人体根部、物体轨迹和输入数据格式均保持不变。",
+  "previews": 2,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 83.1,
+    "usage": {
+      "input_tokens": 195590,
+      "cached_input_tokens": 131244,
+      "cache_write_input_tokens": 16254,
+      "output_tokens": 2172,
+      "reasoning_output_tokens": 0,
+      "commands": 6
+    }
+  },
+  "tool": {
+    "action": "reachlook",
+    "hand": "right",
+    "frames_1based": [
+      23,
+      101
+    ],
+    "cap_deg": 58.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 34.33,
+    "frames_changed": 77
+  }
+}

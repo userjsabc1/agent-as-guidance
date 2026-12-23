@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a hammer.",
+  "step": "step_03_t5",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑，完整的 115 帧动画已保存到 `x_prime.npy`。\n\n- **第 0–23 帧**：建立右手握锤姿势，修正原动作中锤子明显脱离手掌的问题。\n- **第 24–87 帧**：重新设计三次挥锤，在第 31、57、87 帧敲击桌面，加入蓄力、快速下挥和短暂回弹。\n- **第 88–114 帧**：逐渐减小动作幅度，保持握持并收势。\n\n回看 `candidate.mp4` 后，锤子随右手运动，三次敲击均清晰可辨。网格测量也确认了三个触桌时刻。不过，躯干和下肢仍偏静态，身体发力的自然度还有提升空间。\n\n**文件校验通过**：已从磁盘重新读取 `x_prime.npy`，确认形状、字段和 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 91.1,
+    "usage": {
+      "input_tokens": 320720,
+      "cached_input_tokens": 230733,
+      "cache_write_input_tokens": 20035,
+      "output_tokens": 4546,
+      "reasoning_output_tokens": 44,
+      "commands": 8
+    }
+  }
+}

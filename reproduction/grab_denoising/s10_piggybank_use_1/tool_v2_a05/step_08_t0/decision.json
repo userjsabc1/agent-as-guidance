@@ -1,0 +1,50 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a piggybank.",
+  "step": "step_08_t0",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成第 8/8 步调整，完整动作保存在 `x_prime.npy`，预览为 `candidate.mp4`。\n\n- **第 16–45 帧**：调整头颈朝向，让人物伸手时更自然地注视存钱罐。\n- **第 46–85 帧**：让视线跟随存钱罐的举起和转动，强化捧起查看的意图。\n- **第 86–115 帧**：调整低头幅度，让视线跟随存钱罐放回桌面。\n\n回看后，人物的注意力与双手操作更加协调，未见明显的头部突跳。最大关节旋转改变量为 8.9°，双手与物体的接触距离保持不变。\n\n前 15 帧、人体根部、物体轨迹及原始数据格式均已保留。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 98
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 51.0,
+    "usage": {
+      "input_tokens": 119397,
+      "cached_input_tokens": 74553,
+      "cache_write_input_tokens": 14240,
+      "output_tokens": 1033,
+      "reasoning_output_tokens": 0,
+      "commands": 3
+    }
+  },
+  "tool": {
+    "action": "gaze",
+    "hand": null,
+    "frames_1based": [
+      16,
+      115
+    ],
+    "cap_deg": 9.0,
+    "joints": null,
+    "note": "",
+    "max_change_deg": 8.92,
+    "frames_changed": 98
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is inspecting a medium pyramid.",
+  "step": "step_04_t4",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "本轮动作优化已完成，完整的 115 帧结果已保存至 `x_prime.npy`。\n\n- **第 1–15 帧**：保留给定的起始动作。\n- **第 16–45 帧**：调整右肩、右肘和头颈，让人物主动伸手接近并注视金字塔。\n- **第 46–65 帧**：加强抬起物体时的右手跟随，两个连续帧段的手物间距分别从 24.9、20.6 厘米缩小至 1.1、3.0 厘米。\n- **第 66–115 帧**：保持右手贴近物体，强化低头端详的动作意图。\n\n回看后，手物分离明显减少，观察意图更加清楚。中段仍有较大的肩肘姿态变化，尚需后续去噪细化。\n\n人体根部、物体运动轨迹及原始数据格式均保持不变。",
+  "previews": 3,
+  "bridge": {
+    "reverted": [],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.0,
+      "object_xyz_max_m": 0.0,
+      "object_rot_max_rad": 0.0,
+      "root_orient_max_rad": 0.0
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 104.4,
+    "usage": {
+      "input_tokens": 206511,
+      "cached_input_tokens": 140588,
+      "cache_write_input_tokens": 17831,
+      "output_tokens": 3431,
+      "reasoning_output_tokens": 0,
+      "commands": 6
+    }
+  }
+}

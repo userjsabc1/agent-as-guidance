@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is useing a hammer.",
+  "step": "step_02_t6",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成动作编辑并保存到 `x_prime.npy`，共 115 帧，20 FPS。\n\n- **第 0–14 帧**：建立前倾的持锤准备姿势。\n- **第 15–84 帧**：重建右肩、肘、腕的运动链，在第 35、59、84 帧完成三次敲击，加入蓄力和触桌后的短促回弹。\n- **第 85–114 帧**：逐渐收势，让锤头回落至桌面。\n\n复查 `candidate.mp4` 后，原先锤子脱手漂浮的问题明显改善。第 15 帧起，腕部相对锤柄的位置偏差小于 1 毫米，敲击时锤头距桌面约 0.27 毫米。开头的握持过渡和躯干自然度仍有改善空间。\n\n已从磁盘读回并验证 `x_prime.npy`，字段、形状、dtype 均与输入一致，所有数值有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.3661,
+      "object_xyz_max_m": 0.7688,
+      "object_rot_max_rad": 3.7953,
+      "root_orient_max_rad": 0.822
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 90.6,
+    "usage": {
+      "input_tokens": 353167,
+      "cached_input_tokens": 255758,
+      "cache_write_input_tokens": 18713,
+      "output_tokens": 3763,
+      "reasoning_output_tokens": 81,
+      "commands": 10
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is passing a flute.",
+  "step": "step_01_t7",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已完成本轮动作编辑，完整结果保存在 `x_prime.npy`。\n\n- **第 1–20 帧**：建立稳定站姿和右手持笛姿势。\n- **第 21–49 帧**：屈肘抬起长笛，加入递送前的准备动作。\n- **第 50–91 帧**：协调肩肘伸展与躯干前倾，将长笛向外递出。\n- **第 92–115 帧**：减速并保持递送姿势，等待对方接取。\n\n回看 `candidate.mp4` 后，原片中长笛脱手悬浮、人物大幅摇摆的问题明显改善。长笛随右手运动，递送意图更加清晰。手指与笛身的精细接触仍有进一步优化空间。\n\n已从磁盘重新读取结果，确认全部 115 帧的字段、形状和 dtype 与输入一致，所有数值均有限。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 1.1224,
+      "object_xyz_max_m": 1.6468,
+      "object_rot_max_rad": 3.6822,
+      "root_orient_max_rad": 0.6492
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 77.9,
+    "usage": {
+      "input_tokens": 272785,
+      "cached_input_tokens": 190322,
+      "cache_write_input_tokens": 16883,
+      "output_tokens": 2866,
+      "reasoning_output_tokens": 20,
+      "commands": 6
+    }
+  }
+}

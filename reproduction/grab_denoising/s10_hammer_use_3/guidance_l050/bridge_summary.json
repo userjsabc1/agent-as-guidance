@@ -1,0 +1,155 @@
+{
+ "case": "s10_hammer_use_3",
+ "alpha": 0.5,
+ "editor": "gpt-6.3-astra, reasoning effort low, via agent_bridge.py",
+ "finger_to_object": {
+  "baseline": {
+   "mean_cm": 22.41,
+   "median_cm": 19.86,
+   "p90_cm": 61.4
+  },
+  "guided": {
+   "mean_cm": 44.55,
+   "median_cm": 50.98,
+   "p90_cm": 78.17
+  }
+ },
+ "totals": {
+  "input_tokens": 2276544,
+  "cached_input_tokens": 1604304,
+  "output_tokens": 27760,
+  "seconds": 657.2
+ },
+ "steps": [
+  {
+   "step": "step_01_t7",
+   "seconds": 88.5,
+   "input_tokens": 276837,
+   "cached_input_tokens": 196068,
+   "output_tokens": 4016,
+   "commands": 6,
+   "previews": 1,
+   "frames_changed": 100,
+   "reverted": [
+    "root_xyz",
+    "object_xyz",
+    "object_axis_angle",
+    "root_orientation",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_02_t6",
+   "seconds": 74.1,
+   "input_tokens": 262608,
+   "cached_input_tokens": 181561,
+   "output_tokens": 2930,
+   "commands": 8,
+   "previews": 1,
+   "frames_changed": 100,
+   "reverted": [
+    "root_xyz",
+    "object_xyz",
+    "object_axis_angle",
+    "root_orientation",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_03_t5",
+   "seconds": 91.1,
+   "input_tokens": 320720,
+   "cached_input_tokens": 230733,
+   "output_tokens": 4546,
+   "commands": 8,
+   "previews": 1,
+   "frames_changed": 100,
+   "reverted": [
+    "root_xyz",
+    "object_xyz",
+    "object_axis_angle",
+    "root_orientation",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_04_t4",
+   "seconds": 67.6,
+   "input_tokens": 232553,
+   "cached_input_tokens": 159805,
+   "output_tokens": 2714,
+   "commands": 6,
+   "previews": 1,
+   "frames_changed": 100,
+   "reverted": [
+    "root_xyz",
+    "object_xyz",
+    "object_axis_angle",
+    "root_orientation",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_05_t3",
+   "seconds": 76.7,
+   "input_tokens": 317911,
+   "cached_input_tokens": 226555,
+   "output_tokens": 3218,
+   "commands": 9,
+   "previews": 1,
+   "frames_changed": 100,
+   "reverted": [
+    "root_xyz",
+    "object_xyz",
+    "object_axis_angle",
+    "root_orientation",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_06_t2",
+   "seconds": 90.9,
+   "input_tokens": 324740,
+   "cached_input_tokens": 228828,
+   "output_tokens": 3491,
+   "commands": 9,
+   "previews": 2,
+   "frames_changed": 100,
+   "reverted": [
+    "object_xyz",
+    "object_axis_angle",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_07_t1",
+   "seconds": 79.4,
+   "input_tokens": 284509,
+   "cached_input_tokens": 200909,
+   "output_tokens": 3124,
+   "commands": 7,
+   "previews": 1,
+   "frames_changed": 82,
+   "reverted": [
+    "object_xyz",
+    "object_axis_angle",
+    "conditioning_frames"
+   ]
+  },
+  {
+   "step": "step_08_t0",
+   "seconds": 88.9,
+   "input_tokens": 256666,
+   "cached_input_tokens": 179845,
+   "output_tokens": 3721,
+   "commands": 5,
+   "previews": 1,
+   "frames_changed": 96,
+   "reverted": [
+    "object_xyz",
+    "object_axis_angle",
+    "conditioning_frames"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "dataset": "GRAB",
+  "text": "The person is pouring a waterbottle.",
+  "step": "step_01_t7",
+  "action": "agent_edit",
+  "editor": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "low",
+    "alpha": 0.5
+  },
+  "review": "已将完整的 115 帧动作保存至 `x_prime.npy`。\n\n- **第 1–25 帧**：稳定站姿及持瓶位置，减少原动作中的身体漂移。\n- **第 26–50 帧**：右臂抬起，前臂逐渐旋转，带动水瓶倾倒。\n- **第 51–70 帧**：维持倾倒姿势，增加倒水的持续感。\n- **第 71–115 帧**：水瓶回正，右臂缓慢放低。\n\n回看 `candidate.mp4` 时，中段水瓶已随右手运动，原先明显的人瓶分离有所改善。不过开头仍有双臂展开的过渡，手指握持细节也尚未充分验证。\n\n已从磁盘重新读取并校验输出文件，形状、字段和 dtype 与输入一致，所有数值均为有限值。",
+  "previews": 1,
+  "bridge": {
+    "reverted": [
+      "root_xyz",
+      "object_xyz",
+      "object_axis_angle",
+      "root_orientation",
+      "conditioning_frames"
+    ],
+    "fallback": null,
+    "agent_change": {
+      "root_xyz_max_m": 0.5788,
+      "object_xyz_max_m": 0.2544,
+      "object_rot_max_rad": 3.2108,
+      "root_orient_max_rad": 0.8087
+    },
+    "frames_changed": 100
+  },
+  "agent": {
+    "attempt": 1,
+    "returncode": 0,
+    "seconds": 74.1,
+    "usage": {
+      "input_tokens": 268444,
+      "cached_input_tokens": 186835,
+      "cache_write_input_tokens": 16029,
+      "output_tokens": 2744,
+      "reasoning_output_tokens": 15,
+      "commands": 7
+    }
+  }
+}
